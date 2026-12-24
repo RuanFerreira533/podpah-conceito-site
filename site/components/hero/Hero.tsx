@@ -172,7 +172,7 @@ export function Hero() {
       {fase === "carregando" && <p className="espera absolute inset-0 grid place-items-center text-lg font-bold text-fita">Abrindo o estúdio</p>}
 
       <div inert={!dentro} className="pointer-events-none absolute inset-0 flex flex-col justify-between p-5 md:px-12 md:py-9">
-        <header className={`flex justify-end pt-14 lg:pt-0 ${vem}`}>
+        <header className={`flex justify-end pt-14 ${vem}`}>
           {fase !== "foto" && <button type="button" role="switch" aria-checked={aceso} onClick={() => trocar({ l1: !aceso, l2: !aceso, l3: !aceso })} className="pointer-events-auto flex shrink-0 cursor-pointer items-center gap-2 py-1.5 text-[min(3.9vw,15px)] md:gap-3 font-bold md:text-base">
             <span>Luz</span>
             <span aria-hidden="true" className="relative block h-9 w-6 rounded-[4px] border border-black/60 bg-[#1b1a1f] shadow-[inset_0_1px_0_#ffffff26,0_2px_8px_#000a]"><span className={`absolute inset-x-[4px] h-[13px] rounded-[2px] transition-all duration-150 ${aceso ? "top-[4px] bg-fita shadow-[0_0_14px_#ffca22aa]" : "top-[17px] bg-[#56525c]"}`} /></span>

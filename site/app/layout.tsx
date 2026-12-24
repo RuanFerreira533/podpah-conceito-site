@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Alfa_Slab_One, Anton, Archivo } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 
 const fonte = Archivo({ subsets: ["latin"], axes: ["wdth"], style: ["normal", "italic"], variable: "--fonte", display: "swap" });
 
-const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--anton", display: "swap" });
-const slab = Alfa_Slab_One({ subsets: ["latin"], weight: "400", variable: "--slab", display: "swap" });
 
 export const metadata: Metadata = {
   title: "Podpah, conceito não oficial",
@@ -16,7 +14,11 @@ export const viewport: Viewport = { themeColor: "#08070b" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${fonte.variable} ${anton.variable} ${slab.variable}`}>
+    <html lang="pt-BR" className={fonte.variable} suppressHydrationWarning>
+      <head>
+        {/* antes de pintar: quem já viu a abertura entra direto */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("visto"))document.documentElement.dataset.visto="1"}catch{}` }} />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -43,3 +43,12 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 
 - 24/12/2026: usuário aprovou o Rasga limpo como ponto de partida.
 - 24/12/2026: prévia no ar com OK do usuário, para testar no celular e ir ajustando: https://podpah-conceito-coding.vercel.app (Vercel grátis, fora do Google, sem divulgar enquanto não houver OK do Podpah). Atualizar: `vercel deploy --prod` dentro de `site/`.
+
+## Letras (24/12/2026, substitui o Rasga)
+
+- Rasga reprovado no geral depois de ver no celular. O usuário achou as três aberturas novas "muito melhor"; construída a 3 (Letras), com a turma da 1 (Elenco) em "Quem já colou". Ainda falta o OK dele no resultado.
+- Cada letra de PODPAH é uma faixa com um convidado. Mouse, toque ou Tab abre; na faixa aberta o clique assiste. No celular as faixas deitam.
+- Saíram: papel, pontilhado, borda de figurinha e o motor de rasgo (está no Git, commit `ca1aed3`). Uma fonte só (Archivo) e cor lisa.
+- Abertura animada só na primeira entrada (`data-visto`).
+- A foto cresce no hover, nunca o link: se a área do mouse anda junto, a pessoa treme.
+- Convidados das letras escolhidos por terem a cabeça inteira na capa.
