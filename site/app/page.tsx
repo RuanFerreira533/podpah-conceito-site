@@ -1,5 +1,5 @@
 import { Convidados } from "@/components/pagina/Convidados";
-import { Letras } from "@/components/pagina/Letras";
+import { Dupla } from "@/components/pagina/Dupla";
 import { Menu } from "@/components/pagina/Menu";
 import { Porta } from "@/components/pagina/Porta";
 import { Programas } from "@/components/pagina/Programas";
@@ -9,7 +9,7 @@ export default function Pagina() {
   return (
     <main>
       <Menu />
-      <Letras />
+      <Dupla />
       <Convidados />
       <Programas />
       <section id="estudio" className="relative flex h-svh min-h-[540px] items-end justify-center overflow-hidden bg-noite" aria-label="Estúdio">

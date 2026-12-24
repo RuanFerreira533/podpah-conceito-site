@@ -52,3 +52,10 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - Abertura animada só na primeira entrada (`data-visto`).
 - A foto cresce no hover, nunca o link: se a área do mouse anda junto, a pessoa treme.
 - Convidados das letras escolhidos por terem a cabeça inteira na capa.
+
+## A dupla (24/12/2026, substitui as Letras na abertura)
+
+- Pedido do usuário: "ficou legal mas faz algo mais focado no igao e no mítico pq são os casters". A tela se divide em diagonal: POD com o Igão, PAH com o Mítico. O nome troca de cor na divisa.
+- Mouse, toque ou Tab escolhe um lado: ele cresce, muda de cor, a foto séria vira a de óculos e o clique abre o episódio só dele (807 e 797).
+- Quem é quem vem do título dos vídeos do canal, nunca do rosto. Fotos das capas 807, 797 e 1094. A capa corta o topo do cabelo reto; o recorte arredonda (`assets/dupla/acaba.py`).
+- As seis letras com convidados saíram: convidado agora só em "Quem já colou" (código das Letras no commit `ce34a6e`).

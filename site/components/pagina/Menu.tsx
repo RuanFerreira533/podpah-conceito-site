@@ -1,6 +1,6 @@
 import { Porta } from "./Porta";
 
-const PARTES = [["Episódios", "episodios"], ["Convidados", "convidados"], ["Programas", "programas"]];
+const PARTES = [["A dupla", "dupla"], ["Convidados", "convidados"], ["Programas", "programas"]];
 
 /** A mesma barra em todas as telas: em cima no computador, embaixo no celular. */
 export function Menu({ noEstudio }: { noEstudio?: boolean }) {

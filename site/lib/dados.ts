@@ -2,16 +2,13 @@
 export const CANAL = "https://www.youtube.com/@Podpah";
 export const video = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
-/** Um por letra de PODPAH, nesta ordem. `cx` é onde fica o rosto na foto. */
-export const EPISODIOS = [
-  { nome: "Gabigol", n: 1115, id: "XCLQL60NSOI", tempo: "2h02", foto: "gabigol", w: 856, h: 710, cx: 0.55, cor: "#ffca22", tinta: "#100e15" },
-  { nome: "Deborah Secco", n: 1119, id: "2CalvcMT0KE", tempo: "1h50", foto: "deborah", w: 592, h: 700, cx: 0.64, cor: "#e8431f", tinta: "#ffffff" },
-  { nome: "TOKIODK", n: 1122, id: "Q4q11d1xwPY", tempo: "2h35", foto: "tokiodk", w: 980, h: 698, cx: 0.61, cor: "#100e15", tinta: "#ffca22" },
-  { nome: "IZA", n: 1121, id: "eoU2pPQkyWg", tempo: "2h06", foto: "iza", w: 845, h: 699, cx: 0.49, cor: "#1f56e0", tinta: "#ffffff" },
-  { nome: "Paulo Vieira", n: 1116, id: "HT_GHvmJhf0", tempo: "2h08", foto: "paulo", w: 1261, h: 704, cx: 0.67, cor: "#0b7a47", tinta: "#ffca22" },
-  { nome: "Fontinnele", n: 1110, id: "udy33WnpYp4", tempo: "1h58", foto: "fontinnele", w: 861, h: 695, cx: 0.52, cor: "#f4efe4", tinta: "#d9301f" },
+/** Os donos da casa. Fotos das capas oficiais 807, 797 e 1094; `cx` é onde fica o rosto e `k` iguala o tamanho das cabeças. */
+export const DUPLA = [
+  { nome: "Igão", n: 807, id: "FA8IU9OJHCo", fotos: [{ arq: "igao", w: 795, h: 713, cx: 0.548, k: 1 }, { arq: "igao-oculos", w: 625, h: 533, cx: 0.531, k: 1 }] },
+  { nome: "Mítico", n: 797, id: "d-mnf0xBHu0", fotos: [{ arq: "mitico", w: 762, h: 712, cx: 0.561, k: 1 }, { arq: "mitico-oculos", w: 567, h: 522, cx: 0.441, k: 0.9 }] },
 ];
-export const ULTIMO = EPISODIOS[2];
+/** Último episódio só com os dois. */
+export const ULTIMO = { id: "Nv-X16VbC6s", n: 1118 };
 
 const lista = (id: string) => `https://www.youtube.com/playlist?list=${id}`;
 export const PROGRAMAS = [
