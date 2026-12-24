@@ -1,0 +1,10 @@
+assets/modelos/
+assets/texturas/
+cena/saida/
+node_modules/
+.next/
+site/node_modules/
+site/.next/
+site/next-env.d.ts
+site/*.tsbuildinfo
+__pycache__/
