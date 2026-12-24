@@ -74,3 +74,11 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - Luzes de verdade: quatro fotos da cena 3D com menos luz (`cena/*/luz0..3.webp`), empilhadas sobre a foto acesa; cada uma que some acende a próxima (esquerda, direita, teto, TV). Geradas por `assets/luz/`.
 - Piscadas espaçadas: no máximo três por segundo, por segurança de quem tem epilepsia fotossensível.
 - Quem viu a entrada encontra o `/estudio` já aceso, para não repetir a cena da fita. Indo direto ao `/estudio`, a abertura de lá continua (e ainda tem um tranco curto quando a fita arrebenta).
+
+## Estúdio vivo na primeira tela (24/12/2026, substitui as fotos de luz e a página /estudio)
+
+- Pedido do usuário: o movimento não pode depender de clicar em "Entrar no estúdio", tem que ser o tempo todo; e uma animação antes das fitas de perigo.
+- A cena WebGL2 que ficava em `/estudio` virou a abertura da página (`components/hero/Hero.tsx`). O botão "Entrar no estúdio" saiu; `/estudio` redireciona para `/`.
+- Sem ninguém mexer: a câmera passeia, a TV recebe um brilho de tempos em tempos e a dupla se reveza. Fora da tela a cena pausa. Com movimento reduzido no aparelho, tudo fica parado.
+- Entrada: Igão e Mítico se encontram, põem os óculos e se abrem como porta; atrás, seis faixas; elas caem, as luzes acendem e a TV liga. Uma vez por visita, qualquer toque pula, "Rever abertura" repete.
+- As fotos `cena/*/luz*.webp` e a fita antiga (`lib/fita.ts`) saíram: agora a luz e a TV desligada são calculadas na própria cena. `assets/luz/` fica só como histórico.

@@ -16,7 +16,6 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 9px #08070b; }
 
 .grito { font-weight: 900; font-stretch: 125%; font-style: italic; line-height: 0.92; letter-spacing: -0.015em; }
-.breve { font-weight: 900; font-stretch: 125%; line-height: 1; letter-spacing: -0.01em; }
 
 /* botão feito da própria fita: a zebra corre por baixo ao passar o mouse */
 .botao-fita { position: relative; overflow: hidden; background: var(--color-fita); color: var(--color-noite); isolation: isolate; }
@@ -33,16 +32,12 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 
 .alvo { position: absolute; left: 0; top: 0; translate: -50% -50%; border-radius: 50%; cursor: pointer; }
 
-/* sem JavaScript ou sem WebGL2 a foto pronta aparece no lugar da cena */
+/* a foto pronta fica atrás da cena: aparece enquanto ela carrega, sem JavaScript e sem WebGL2 */
 .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
-
-/* só aparece se a conexão for lenta */
-.espera { animation: espera 0.6s 1.4s both; }
-@keyframes espera { from { opacity: 0; } }
 
 /* letra pequena sobre a cena: contraste garantido em qualquer corte */
 .rodape { width: fit-content; padding: 2px 8px; margin: 0 -8px; background: #08070bb8; }
@@ -59,7 +54,6 @@ html { scroll-behavior: smooth; --barra: 56px; }
 
 /* a mesma barra em todas as telas */
 .menu { position: fixed; z-index: 40; inset: auto 0 0; height: var(--barra); display: flex; justify-content: center; background: var(--color-noite); color: var(--color-papel); }
-.menu.em-cima { inset: 0 0 auto; }
 @media (min-width: 768px) { .menu { inset: 0 0 auto; } }
 .menu a { display: grid; place-items: center; padding: 0 clamp(9px, 2vw, 30px); font-weight: 800; font-stretch: 108%; font-size: clamp(0.82rem, 1.15vw, 1.05rem); white-space: nowrap; }
 .menu a:hover { background: var(--color-fita); color: var(--color-noite); }
@@ -110,13 +104,24 @@ html { scroll-behavior: smooth; --barra: 56px; }
   .lado:not(.aberto) .mais { display: none; }
 }
 
-/* entrada: por cima da foto acesa ficam as fotos com menos luz; a última é a sala apagada (Entrada.tsx) */
-.entrada .foto { z-index: 1; background: #08070b; }
-.entrada canvas { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; pointer-events: none; }
+/* entrada: os dois se encontram, se abrem como porta e mostram o estúdio com as faixas (Hero.tsx) */
 [data-visto] .entrada { display: none; }
 @media (prefers-reduced-motion: reduce) { .entrada { display: none; } }
-/* os botões só existem com a luz acesa */
-@media (prefers-reduced-motion: no-preference) { html:not([data-visto]) .entrada + .portas { visibility: hidden; } }
+.entrada > * { position: fixed; inset: 0; }
+.entrada canvas { z-index: 60; width: 100%; height: 100%; pointer-events: none; }
+.entrada .dupla { --dx: 1%; --dy: 0%; z-index: 61; height: auto; background: #08070b; }
+.entrada .dupla[data-fase="abre"] { background: none; pointer-events: none; }
+.entrada .lado { transition: background-color 0.15s, translate 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.entrada .lado-0 { clip-path: polygon(0 0, 54.4% 0, 46.4% 100%, 0 100%); }
+.entrada [data-fase="fora"] .lado-0, .entrada [data-fase="abre"] .lado-0 { translate: calc(var(--dx) * -58) calc(var(--dy) * -58); }
+.entrada [data-fase="fora"] .lado-1, .entrada [data-fase="abre"] .lado-1 { translate: calc(var(--dx) * 58) calc(var(--dy) * 58); }
+.entrada [data-fase="fora"] .lado { transition: none; }
+.entrada [data-fase="abre"] .lado { transition: translate 1s cubic-bezier(0.75, 0, 0.2, 1); }
+
+@media (max-width: 767px), (orientation: portrait) {
+  .entrada .dupla { --dx: 0%; --dy: 1%; }
+  .entrada .lado-0 { clip-path: polygon(0 0, 100% 0, 100% 48.2%, 0 52.6%); }
+}
 
 /* a turma: cada um alinhado pelo rosto; no celular ela é mais larga que a tela e corre de lado */
 .multidao { --l: max(100vw, min(150svh, 1500px)); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-top: calc(var(--l) * 0.02); }
@@ -141,10 +146,3 @@ html { scroll-behavior: smooth; --barra: 56px; }
 .faixa .titulo { font-size: clamp(1.7rem, 7.2vw, 9rem); transition: translate 0.35s cubic-bezier(0.2, 1, 0.3, 1); }
 .faixa:hover .titulo, .faixa:focus-visible .titulo { translate: 2.5vw 0; }
 .faixa:focus-visible { outline-offset: -8px; outline-color: currentColor; box-shadow: none; }
-
-/* troca de página: a atual sai para cima e a outra já está atrás */
-[data-troca]::view-transition-group(root) { animation: none; }
-[data-troca]::view-transition-image-pair(root) { isolation: auto; }
-[data-troca]::view-transition-new(root) { animation: none; mix-blend-mode: normal; z-index: 0; }
-[data-troca]::view-transition-old(root) { animation: cortina 0.6s cubic-bezier(0.7, 0, 0.2, 1) both; mix-blend-mode: normal; z-index: 1; }
-@keyframes cortina { to { clip-path: inset(0 0 100% 0); } }
