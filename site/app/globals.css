@@ -110,52 +110,13 @@ html { scroll-behavior: smooth; --barra: 56px; }
   .lado:not(.aberto) .mais { display: none; }
 }
 
-/* entrada: treme com os dois, racha na divisa e abre no estúdio (fases em Entrada.tsx) */
-.entrada { position: fixed; inset: 0; z-index: 60; overflow: hidden; --f: 5px; }
+/* entrada: por cima da foto acesa ficam as fotos com menos luz; a última é a sala apagada (Entrada.tsx) */
+.entrada .foto { z-index: 1; background: #08070b; }
+.entrada canvas { position: fixed; inset: 0; z-index: 60; width: 100%; height: 100%; pointer-events: none; }
 [data-visto] .entrada { display: none; }
-.entrada .dupla { position: absolute; inset: -30px; height: auto; background: none; animation: treme 0.32s linear infinite; }
-.entrada .marca { margin-top: 30px; font-size: 18vw; }
-.entrada .ficha-d { margin: 0 0 26px 26px; }
-.entrada .lado { transition: background-color 0.12s, translate 0.12s; }
-.entrada .lado-0 { clip-path: polygon(0 0, 54.6% 0, 46.6% 100%, 0 100%); }
-.entrada[data-fase="1"] { --f: 13px; }
-.entrada[data-fase="1"] .dupla { animation-duration: 0.24s; }
-/* a rachadura: já dá para ver o estúdio na fresta */
-.entrada[data-fase="1"] .lado { transition: background-color 0.12s, translate 0.25s 0.42s cubic-bezier(0.3, 2.2, 0.5, 1); }
-.entrada[data-fase="1"] .lado-0 { translate: calc(var(--dx) * -1.6) calc(var(--dy) * -1.6); }
-.entrada[data-fase="1"] .lado-1 { translate: calc(var(--dx) * 1.6) calc(var(--dy) * 1.6); }
-.entrada[data-fase="2"] { pointer-events: none; }
-.entrada[data-fase="2"] .dupla { animation: none; }
-.entrada[data-fase="2"] .lado { transition: translate 1s cubic-bezier(0.75, 0, 0.2, 1); }
-.entrada[data-fase="2"] .lado-0 { translate: calc(var(--dx) * -58) calc(var(--dy) * -58); }
-.entrada[data-fase="2"] .lado-1 { translate: calc(var(--dx) * 58) calc(var(--dy) * 58); }
-.entrada { --dx: 1%; --dy: 0%; }
-@keyframes treme {
-  0%, 100% { transform: translate(0, 0); }
-  17% { transform: translate(calc(var(--f) * -1), calc(var(--f) * 0.6)) rotate(-0.25deg); }
-  34% { transform: translate(calc(var(--f) * 0.9), calc(var(--f) * -0.7)) rotate(0.2deg); }
-  51% { transform: translate(calc(var(--f) * -0.6), calc(var(--f) * -0.9)) rotate(0.3deg); }
-  68% { transform: translate(var(--f), calc(var(--f) * 0.8)) rotate(-0.2deg); }
-  85% { transform: translate(calc(var(--f) * -0.8), calc(var(--f) * 0.3)) rotate(0.15deg); }
-}
-[data-abre] #estudio .foto { animation: chegada 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-@keyframes chegada {
-  0% { transform: scale(1.28); }
-  12% { transform: scale(1.24) translate(-10px, 6px); }
-  24% { transform: scale(1.19) translate(9px, -7px); }
-  36% { transform: scale(1.14) translate(-6px, -4px); }
-  50% { transform: scale(1.09) translate(4px, 3px); }
-  100% { transform: none; }
-}
 @media (prefers-reduced-motion: reduce) { .entrada { display: none; } }
-@media (max-width: 767px), (orientation: portrait) {
-  .entrada { --dx: 0%; --dy: 1%; }
-  .entrada .lado-0 { clip-path: polygon(0 0, 100% 0, 100% 48.4%, 0 52.8%); }
-  .entrada .marca { margin-top: 26px; font-size: 34vw; }
-  .entrada .lado-1 .marca { margin-top: 0; }
-  .entrada .lado-0 .ficha-d { margin-bottom: 0; }
-  .entrada .lado img { height: calc(37svh * var(--k)); }
-}
+/* os botões só existem com a luz acesa */
+@media (prefers-reduced-motion: no-preference) { html:not([data-visto]) .entrada + .portas { visibility: hidden; } }
 
 /* a turma: cada um alinhado pelo rosto; no celular ela é mais larga que a tela e corre de lado */
 .multidao { --l: max(100vw, min(150svh, 1500px)); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-top: calc(var(--l) * 0.02); }

@@ -18,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         {/* antes de pintar: quem já viu a abertura, ou chegou por outra página ou âncora, entra direto */}
         <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("visto")||location.hash||location.pathname!="/")document.documentElement.dataset.visto="1"}catch{}` }} />
-        <noscript><style>{".entrada{display:none}"}</style></noscript>
+        <noscript><style>{".entrada{display:none}.entrada+.portas{visibility:visible!important}"}</style></noscript>
       </head>
       <body>{children}</body>
     </html>

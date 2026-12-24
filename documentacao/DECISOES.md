@@ -66,3 +66,11 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - Entrada (`Entrada.tsx`): a dupla ocupa a tela tremendo, põe os óculos, a tela racha na divisa e abre como porta no estúdio. Cerca de 2 a 3 s com internet boa; espera as fotos por no máximo 4 s. Só na primeira entrada da visita; toque, tecla ou rolagem pula. Não roda com movimento reduzido, sem JavaScript nem quando se chega por âncora.
 - A dupla interativa continua, logo abaixo do estúdio. `Metade.tsx` é o miolo usado nos dois lugares.
 - O tremor fica no conteúdo, não na caixa: tremendo a caixa inteira, aparecia uma fresta nas bordas.
+
+## Entrada com faixas e luzes (24/12/2026, substitui a entrada da dupla tremendo)
+
+- Pedido do usuário: estúdio chega apagado, com pelo menos 5 faixas de segurança cruzadas; elas caem, as luzes piscam e acendem, e só então aparece a tela ligada, "sem treme treme". A TV também começa desligada.
+- Seis faixas em Canvas 2D (`lib/faixas.ts`): corrente de pontos que solta uma ponta, balança e cai. Teste em `lib/faixas.test.ts`.
+- Luzes de verdade: quatro fotos da cena 3D com menos luz (`cena/*/luz0..3.webp`), empilhadas sobre a foto acesa; cada uma que some acende a próxima (esquerda, direita, teto, TV). Geradas por `assets/luz/`.
+- Piscadas espaçadas: no máximo três por segundo, por segurança de quem tem epilepsia fotossensível.
+- Quem viu a entrada encontra o `/estudio` já aceso, para não repetir a cena da fita. Indo direto ao `/estudio`, a abertura de lá continua (e ainda tem um tranco curto quando a fita arrebenta).
