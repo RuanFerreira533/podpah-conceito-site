@@ -40,3 +40,5 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - Usuário achou que havia coisa demais. Saíram palavras de fundo, fita, microfone, megafone, buraco pronto e botões coloridos. Primeira tela: PODPAH, papel que rasga, convidado escondido, estúdio no fundo.
 - "Quem já colou" virou multidão: 23 convidados em três fileiras. No dedo, o primeiro toque mostra cor e nome; o segundo abre o episódio.
 - Menu único de papel em todas as telas, também no estúdio. O estúdio não recebeu colagem, só o mesmo menu.
+
+- 24/12/2026: usuário aprovou o Rasga limpo como ponto de partida.
