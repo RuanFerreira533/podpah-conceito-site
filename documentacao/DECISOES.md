@@ -82,3 +82,9 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - Sem ninguém mexer: a câmera passeia, a TV recebe um brilho de tempos em tempos e a dupla se reveza. Fora da tela a cena pausa. Com movimento reduzido no aparelho, tudo fica parado.
 - Entrada: Igão e Mítico se encontram, põem os óculos e se abrem como porta; atrás, seis faixas; elas caem, as luzes acendem e a TV liga. Uma vez por visita, qualquer toque pula, "Rever abertura" repete.
 - As fotos `cena/*/luz*.webp` e a fita antiga (`lib/fita.ts`) saíram: agora a luz e a TV desligada são calculadas na própria cena. `assets/luz/` fica só como histórico.
+
+## Entrada só com a sala acendendo (24/12/2026, substitui a dupla e as faixas)
+
+- Pedido do usuário: "faz animação só da sala escura e ir ascendendo quando entra no site". Saíram a dupla em porta e as faixas caindo (`lib/faixas.ts`).
+- Sequência: sala apagada, refletor da esquerda, da direita, teto, estante e por último a TV. Cada lâmpada falha uma vez e sobe de laranja para branco; a câmera avança devagar.
+- `cena/*/escuro.webp` (cerca de 20 KB) mostra a sala apagada desde o primeiro instante, enquanto a cena 3D carrega. O título fica escondido por CSS até tudo acender.

@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { projetar } from "@/lib/geometria";
-import { DUPLA } from "@/lib/dados";
-import { Faixas } from "@/lib/faixas";
 import { baixar, Palco, type Luzes } from "@/lib/palco";
 
 // Conferido no canal em 24/12/2026.
@@ -20,16 +18,15 @@ const espera = (ms: number) => new Promise<void>((ok) => { setTimeout(ok, ms); }
 const FIM = { z: 0.16, zoom: 0.94 };
 
 /** Refletor ligando: falha antes de firmar. Espaçado para nunca passar de três piscadas por segundo. */
-const acender = (luz: Luzes, chave: keyof Luzes, ate: number, em: number, tl: gsap.core.Timeline, falhas = 1) => {
-  for (let i = 0; i < falhas; i++) { tl.to(luz, { [chave]: ate * 0.85, duration: 0.04, ease: "none" }, em).to(luz, { [chave]: ate * 0.06, duration: 0.06, ease: "none" }, em + 0.11); em += 0.32; }
-  tl.to(luz, { [chave]: ate, duration: 0.14, ease: "none" }, em);
+const acender = (luz: Luzes, chave: keyof Luzes, ate: number, em: number, tl: gsap.core.Timeline, subida = 0.14) => {
+  tl.to(luz, { [chave]: ate * 0.85, duration: 0.04, ease: "none" }, em).to(luz, { [chave]: ate * 0.06, duration: 0.06, ease: "none" }, em + 0.11)
+    .to(luz, { [chave]: ate, duration: subida, ease: "none" }, em + 0.32);
 };
 
 export function Hero() {
   const tela = useRef<HTMLCanvasElement>(null);
   const raiz = useRef<HTMLElement>(null);
-  const pano = useRef<HTMLCanvasElement>(null);
-  const portas = useRef<HTMLDivElement>(null);
+  const escuro = useRef<HTMLDivElement>(null);
   const alvos = useRef<(HTMLButtonElement | null)[]>([]);
   const tv = useRef<HTMLAnchorElement>(null);
   const palco = useRef<Palco | null>(null);
@@ -44,7 +41,7 @@ export function Hero() {
     const el = tela.current!, caixa = raiz.current!;
     const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fino = matchMedia("(pointer: fine)").matches;
-    let vivo = true, quadro = 0, antes = 0, tl: gsap.core.Timeline | null = null, visivel = true, lentos = 0, contados = 0, vez = 0, quadroFaixas = 0;
+    let vivo = true, quadro = 0, antes = 0, tl: gsap.core.Timeline | null = null, visivel = true, lentos = 0, contados = 0, vez = 0;
     let lay: "h" | "v" = innerWidth / innerHeight > 1 ? "h" : "v";
     const mouse = { x: 0, y: 0, em: -9 }, base = { z: FIM.z, zoom: FIM.zoom };
     let p: Palco | null = null;
@@ -77,35 +74,26 @@ export function Hero() {
 
     const doc = document.documentElement;
     const visto = () => { doc.dataset.visto = "1"; try { sessionStorage.setItem("visto", "1"); } catch {} };
-    const limpar = () => { vez++; tl?.kill(); cancelAnimationFrame(quadroFaixas); PULA.forEach((n) => removeEventListener(n, final)); };
+    const limpar = () => { vez++; tl?.kill(); PULA.forEach((n) => removeEventListener(n, final)); };
     const final = () => { limpar(); visto(); if (p) Object.assign(p.luz, ACESO); base.z = FIM.z; base.zoom = FIM.zoom; setLigadas({ l1: true, l2: true, l3: true }); setFase(p ? "pronto" : "foto"); };
     const perdeu = (e: Event) => { e.preventDefault(); cancelAnimationFrame(quadro); limpar(); visto(); p = null; setFase("foto"); };
 
-    /** Igão e Mítico se encontram, põem os óculos e se abrem como porta; atrás, o estúdio lacrado: faixas caem, luzes acendem, a TV liga. */
+    /** Sala escura que vai acendendo: um refletor, o outro, o teto, a estante e por último a TV. */
     const abertura = async () => {
-      limpar(); delete doc.dataset.visto; setFase("abrindo");
-      const minha = vez, d = portas.current!, lados = [...d.querySelectorAll(".lado")];
-      d.dataset.fase = "fora"; lados.forEach((l) => l.classList.remove("aberto"));
+      limpar(); delete doc.dataset.visto; setFase("abrindo"); gsap.set(escuro.current, { opacity: 1 });
+      const minha = vez;
       PULA.forEach((n) => addEventListener(n, final, { passive: true }));
-      const fita = new Image(); fita.src = "/cena/fita.webp";
-      await Promise.race([Promise.allSettled([fita, ...d.querySelectorAll("img")].map((i) => i.decode())), espera(2500)]);
+      await Promise.all([espera(800), Promise.race([sala, espera(8000)])]);
       if (minha !== vez) return;
-      tl = gsap.timeline().add(() => { d.dataset.fase = "junto"; }, 0.05).add(() => lados[0].classList.add("aberto"), 1).add(() => lados[1].classList.add("aberto"), 1.35).to({}, { duration: 0.65 }, 1.35);
-      await Promise.all([tl.then(), Promise.race([sala, espera(6000)])]);
-      if (minha !== vez) return;
-      if (!p || !fita.naturalWidth) { d.dataset.fase = "abre"; await espera(1000); if (minha === vez) final(); return; }
-      const l = p.luz, f = new Faixas(pano.current!, fita, innerWidth, innerHeight);
-      Object.assign(l, APAGADO); base.z = -0.02; base.zoom = 0.92;
-      let ant = performance.now();
-      const cair = (ms: number) => { const segue = f.quadro(Math.max(0, ms - ant) / 1000); ant = ms; if (segue) quadroFaixas = requestAnimationFrame(cair); };
-      cair(ant);
-      tl = gsap.timeline({ onComplete: final }).add(() => { d.dataset.fase = "abre"; }, 0.1);
-      for (let i = 0; i < f.total; i++) tl.add(() => f.soltar(i), 1.1 + i * 0.17);
-      acender(l, "l1", ACESO.l1, 2.15, tl, 2); acender(l, "l3", ACESO.l3, 3, tl); acender(l, "l2", ACESO.l2, 3.5, tl);
-      tl.to(f, { luz: 1, duration: 0.4 }, 2.8)
-        .to(l, { prat: ACESO.prat, fill: ACESO.fill, lant: ACESO.lant, duration: 0.4 }, 3.8)
-        .to(base, { z: FIM.z, zoom: FIM.zoom, duration: 2.6, ease: "power2.inOut" }, 1.9)
-        .to(l, { neon: ACESO.neon, duration: 0.35, ease: "power2.out" }, 4.2);
+      if (!p) return final();
+      const l = p.luz;
+      Object.assign(l, APAGADO); base.z = -0.04; base.zoom = 0.92;
+      tl = gsap.timeline({ onComplete: final })
+        .to(escuro.current, { opacity: 0, duration: 0.6, ease: "none" }, 0)
+        .to(base, { z: FIM.z, zoom: FIM.zoom, duration: 5, ease: "sine.inOut" }, 0);
+      acender(l, "l1", ACESO.l1, 0.8, tl, 0.7); acender(l, "l3", ACESO.l3, 1.8, tl, 0.7); acender(l, "l2", ACESO.l2, 2.8, tl, 0.6);
+      tl.to(l, { prat: ACESO.prat, fill: ACESO.fill, lant: ACESO.lant, duration: 0.7, ease: "sine.inOut" }, 3.6)
+        .to(l, { neon: ACESO.neon, duration: 0.6, ease: "power2.out" }, 4.4);
     };
     abrir.current = () => { if (calmo) final(); else abertura(); };
 
@@ -151,25 +139,14 @@ export function Hero() {
   useEffect(() => { if (fase === "pronto" && voltar.current) { voltar.current = false; rever.current?.focus({ preventScroll: true }); } }, [fase]);
 
   const dentro = fase !== "abrindo";
-  const vem = `transition-[opacity,translate] duration-700 ease-out ${dentro ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`;
+  const vem = `chega ease-out ${dentro ? "transition-[opacity,translate] duration-700 opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`;
 
   return (
     <section ref={raiz} id="estudio" aria-label="Estúdio" className="relative h-svh min-h-[340px] w-full overflow-hidden bg-[#08070b] select-none">
       <picture><source media="(max-aspect-ratio: 1/1)" srcSet="/cena/v/foto.webp" /><img className="foto" src="/cena/h/foto.webp" alt="Estúdio de podcast com TV amarela do Podpah, fitas zebradas na parede, mesa comprida com microfones, estante de colecionáveis e cortina preta" fetchPriority="high" /></picture>
       <canvas ref={tela} aria-hidden="true" className={`absolute inset-0 size-full ${fase === "pronto" || fase === "abrindo" ? "" : "invisible"}`} />
 
-      <div aria-hidden="true" className="entrada">
-        <canvas ref={pano} />
-        <div ref={portas} className="dupla" data-fase="fora">
-          {DUPLA.map((q, i) => (
-            <div key={q.nome} className={`lado lado-${i}`}>
-              <span className="marca"><span className="toda">PODPAH</span><span className="meia">{i ? "PAH" : "POD"}</span></span>
-              {q.fotos.map((f, k) => <img key={f.arq} src={`/dupla/${f.arq}.webp`} alt="" width={f.w} height={f.h} className={k ? "oculos" : "serio"} style={{ "--cx": f.cx, "--k": f.k } as CSSProperties} />)}
-              <span className="ficha-d"><span className="nome-d">{q.nome}</span></span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <div ref={escuro} aria-hidden="true" className="entrada"><picture><source media="(max-aspect-ratio: 1/1)" srcSet="/cena/v/escuro.webp" /><img className="foto" src="/cena/h/escuro.webp" alt="" fetchPriority="high" /></picture></div>
 
       {fase === "pronto" && <>
         {LAMPADAS.map((k, i) => <button key={k} ref={(b) => { alvos.current[i] = b; }} type="button" aria-pressed={ligadas[k]} aria-label={NOME[i]} onClick={() => trocar({ ...ligadas, [k]: !ligadas[k] })} className="alvo" />)}
@@ -187,7 +164,7 @@ export function Hero() {
           </button>}
         </header>
 
-        <div className={`flex flex-col gap-4 md:flex-row md:items-end md:justify-between ${vem} delay-150`}>
+        <div className={`flex flex-col gap-4 md:flex-row md:items-end md:justify-between ${vem} ${dentro ? "delay-150" : ""}`}>
           <h1 className="grito whitespace-nowrap text-[clamp(1.4rem,7.9vw,2.4rem)] text-papel md:text-[clamp(1.8rem,3.7vw,4.4rem)]"><span className="sr-only">Podpah. </span>O canal mais zika<br />da internet</h1>
           <div className="flex flex-col gap-4 md:items-end md:text-right">
             <a href={EPISODIO.link} target="_blank" rel="noreferrer" className="botao-fita pointer-events-auto block px-8 py-4 text-center"><span className="grito block text-2xl md:text-[1.7rem]">Dar o play</span><span className="mt-1 block text-[15px] font-bold">{EPISODIO.nome} {EPISODIO.numero}, {EPISODIO.duracao}</span></a>

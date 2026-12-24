@@ -104,24 +104,11 @@ html { scroll-behavior: smooth; --barra: 56px; }
   .lado:not(.aberto) .mais { display: none; }
 }
 
-/* entrada: os dois se encontram, se abrem como porta e mostram o estúdio com as faixas (Hero.tsx) */
+/* entrada: a sala apagada cobre tudo até a cena ficar pronta para acender (Hero.tsx) */
+.entrada { position: absolute; inset: 0; z-index: 5; background: #08070b; pointer-events: none; }
 [data-visto] .entrada { display: none; }
+html:not([data-visto]) .chega { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .entrada { display: none; } }
-.entrada > * { position: fixed; inset: 0; }
-.entrada canvas { z-index: 60; width: 100%; height: 100%; pointer-events: none; }
-.entrada .dupla { --dx: 1%; --dy: 0%; z-index: 61; height: auto; background: #08070b; }
-.entrada .dupla[data-fase="abre"] { background: none; pointer-events: none; }
-.entrada .lado { transition: background-color 0.15s, translate 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
-.entrada .lado-0 { clip-path: polygon(0 0, 54.4% 0, 46.4% 100%, 0 100%); }
-.entrada [data-fase="fora"] .lado-0, .entrada [data-fase="abre"] .lado-0 { translate: calc(var(--dx) * -58) calc(var(--dy) * -58); }
-.entrada [data-fase="fora"] .lado-1, .entrada [data-fase="abre"] .lado-1 { translate: calc(var(--dx) * 58) calc(var(--dy) * 58); }
-.entrada [data-fase="fora"] .lado { transition: none; }
-.entrada [data-fase="abre"] .lado { transition: translate 1s cubic-bezier(0.75, 0, 0.2, 1); }
-
-@media (max-width: 767px), (orientation: portrait) {
-  .entrada .dupla { --dx: 0%; --dy: 1%; }
-  .entrada .lado-0 { clip-path: polygon(0 0, 100% 0, 100% 48.2%, 0 52.6%); }
-}
 
 /* a turma: cada um alinhado pelo rosto; no celular ela é mais larga que a tela e corre de lado */
 .multidao { --l: max(100vw, min(150svh, 1500px)); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-top: calc(var(--l) * 0.02); }
