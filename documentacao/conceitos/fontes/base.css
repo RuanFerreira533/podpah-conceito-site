@@ -1,0 +1,8 @@
+@font-face{font-family:Arc;src:url(f/Archivo.ttf);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Arc;src:url(f/Archivo-Italic.ttf);font-weight:100 900;font-stretch:62% 125%;font-style:italic}
+@font-face{font-family:Anton;src:url(f/Anton-Regular.ttf)}@font-face{font-family:Slab;src:url(f/AlfaSlabOne-Regular.ttf)}
+@font-face{font-family:Bowl;src:url(f/BowlbyOne-Regular.ttf)}@font-face{font-family:Chango;src:url(f/Chango-Regular.ttf)}@font-face{font-family:Ram;src:url(f/RammettoOne-Regular.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1600px;height:1816px;position:relative;background:#000;overflow:hidden;font-family:Arc}
+.q{position:absolute;overflow:hidden}.q1{left:0;top:0;width:1600px;height:900px}.q2{left:0;top:916px;width:1078px;height:900px}.q3{left:1094px;top:916px;width:506px;height:900px}
+.a{position:absolute}img{display:block}
+.pap::after{content:"";position:absolute;inset:0;background:url(papel.png) center/700px;mix-blend-mode:hard-light;opacity:.3;pointer-events:none}

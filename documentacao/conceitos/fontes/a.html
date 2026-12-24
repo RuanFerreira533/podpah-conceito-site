@@ -1,0 +1,50 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
+.muro{background:url(cim.jpg) center/900px;}.muro::before{content:"";position:absolute;inset:0;background:#0009;mix-blend-mode:multiply}
+.c{position:absolute;filter:drop-shadow(0 3px 2px #0009) drop-shadow(0 14px 18px #0006)}.c>div{position:absolute;inset:0;overflow:hidden}
+.L{display:grid;place-items:center;line-height:.8;position:absolute;inset:0}
+.nome{font:900 34px/1 Arc;font-stretch:75%;letter-spacing:-.01em}
+</style><body>
+<div class="q q1 muro" id=h></div><div class="q q2 muro" id=i></div><div class="q q3 muro" id=m></div>
+<script>
+document.fonts.load('400px Slab').then(()=>Promise.all(['400px Anton','900 400px Arc','italic 900 400px Arc'].map(f=>document.fonts.load(f)))).then(()=>{let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+// contorno rasgado: lados indicados em 'r' (t,d,b,e) ficam irregulares
+function borda(w,h,r,f,n=46){let p=[];const lado=(k,fn,L)=>{let q=Math.max(6,Math.round(n*L/900)),o=0;for(let i=0;i<q;i++){o=o*.6+(R()-.5)*f;let t=(i+(r.includes(k)?(R()-.5)*.8:0))/q;fn(Math.max(0,Math.min(1,t)),r.includes(k)?Math.abs(o)+R()*f*.35:R()*1.2)}};
+ lado('t',(t,o)=>p.push([t*w,o]),w);lado('d',(t,o)=>p.push([w-o,t*h]),h);lado('b',(t,o)=>p.push([w-t*w,h-o]),w);lado('e',(t,o)=>p.push([o,h-t*h]),h);return p}
+const pol=p=>'polygon('+p.map(([x,y])=>x.toFixed(1)+'px '+y.toFixed(1)+'px').join(',')+')';
+function cartaz(pai,x,y,w,h,g,cor,html,r='',f=26){let c=document.createElement('div');c.className='c';c.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;rotate:${g}deg`;
+ let p=borda(w,h,r,f),cx=w/2,cy=h/2,dentro=p.map(([a,b])=>{let k=r?6+R()*9:0;let dx=cx-a,dy=cy-b,l=Math.hypot(dx,dy);return[a+dx/l*k,b+dy/l*k]});
+ c.innerHTML=`<div class=pap style="background:#e9e2d2;clip-path:${pol(p)}"></div><div class=pap style="background:${cor};clip-path:${pol(dentro)}">${html}</div>`;pai.append(c);return c}
+const let_=(t,f,sz,cor,extra='')=>`<div class=L style="font:${f.includes(' ')?f.replace('SZ',sz+'px'):`${sz}px/.8 ${f}`};color:${cor};${extra}">${t}</div>`;
+const cv=document.createElement('canvas').getContext('2d');
+function cabe(t,f,cor,w,h,m=26){cv.font=f.replace('SZ','400px');if(f.includes('Arc'))cv.fontStretch='normal';const q=cv.measureText(t),l=-q.actualBoundingBoxLeft,W=q.actualBoundingBoxRight-l,a=q.actualBoundingBoxAscent,H=a+q.actualBoundingBoxDescent,sx=(w-2*m)/W,sy=(h-2*m)/H;return `<svg class=a style="inset:0;width:100%;height:100%"><text transform="translate(${m-l*sx},${m+a*sy}) scale(${sx},${sy})" style="font:${f.replace('SZ','400px')};fill:${cor}">${t}</text></svg>`}
+const Y='#ffca22',K='#131217',P='#efe8d8',V='#d9301f',A='#1f49c9';
+const img=(n,x,y,w,g=0,e='')=>`<img class=a src="${n}" style="left:${x}px;top:${y}px;width:${w}px;rotate:${g}deg;${e}">`;
+const solto=(pai,...a)=>pai.insertAdjacentHTML('beforeend',img(...a));
+const H=document.getElementById('h');
+// cartazes velhos por baixo
+cartaz(H,-40,-60,520,420,-3,A,let_('RANGO','Anton',250,P),'bd');cartaz(H,420,-90,560,330,2,P,let_('BRABO','Slab',150,V),'be');cartaz(H,930,-70,760,360,-2,V,let_('QUEBRADA','Anton',210,Y),'be');
+cartaz(H,-50,620,560,360,2,P,let_('VISITA','Anton',240,K),'td');cartaz(H,1080,640,600,330,-3,Y,let_('RECORDS','Slab',120,K),'te');cartaz(H,500,690,640,300,1,K,let_('SALA BASE NOVA','Anton',130,P),'t');
+// letras gigantes, uma por cartaz
+const Lt=[['P',-8,166,296,520,-2.2,Y,'SZ Slab',K],['O',258,150,290,560,1.4,K,'SZ Anton',Y],['D',530,170,292,540,-1.1,P,'900 SZ Arc',V],['P',800,146,290,560,1.8,V,'SZ Anton',P],['A',1066,166,300,540,-1.6,Y,'italic 900 SZ Arc',K],['H',1340,150,276,550,1.4,P,'SZ Slab',K]];
+Lt.forEach(([t,x,y,w,h,g,c,f,k],i)=>cartaz(H,x,y,w,h,g,c,cabe(t,f,k,w,h),['b','','b','e','',''][i],30));
+// rasgo grande: aparece o estudio
+{let w=470,h=400,x=560,y=438,b=borda(w,h,'tdbe',70,60),d=document.createElement('div');d.className='a';d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;rotate:-6deg`;
+ let b2=b.map(([a,c])=>{let dx=w/2-a,dy=h/2-c,l=Math.hypot(dx,dy),k=9+R()*16;return[a+dx/l*k,c+dy/l*k]});
+ d.innerHTML=`<div class="a pap" style="inset:0;background:#f1ebdd;clip-path:${pol(b)}"></div><div class=a style="inset:0;clip-path:${pol(b2)}"><img src=estudio.webp style="position:absolute;width:980px;left:-248px;top:-72px;rotate:6deg"><div class=a style="inset:0;box-shadow:inset 0 0 0 0;background:radial-gradient(closest-side,transparent 62%,#000b)"></div></div>`;d.style.filter='drop-shadow(0 2px 1px #0006)';H.append(d)}
+// tira arrancada, enrolando
+{let c=cartaz(H,960,520,130,300,24,P,'','tdbe',30);c.style.filter='drop-shadow(-18px 26px 14px #000a)';c.lastChild.style.background='linear-gradient(100deg,#b9b1a0,#fffaf0 38%,#cfc6b4 70%,#8f8878)'}
+solto(H,'rec/marble_bust_01_ht.png',60,452,330,-4,'filter:drop-shadow(0 8px 10px #0008)');H.insertAdjacentHTML('beforeend',`<div class="a pap" style="left:118px;top:612px;width:212px;height:46px;rotate:-9deg;background:${V};clip-path:polygon(0 8%,99% 0,100% 90%,2% 100%)"></div>`);
+solto(H,'rec/Megaphone_01_c.png',1130,590,280,-8,'filter:drop-shadow(0 8px 10px #0008)');solto(H,'rec/mic_ht.png',500,600,170,18,'filter:drop-shadow(0 8px 10px #0008)');solto(H,'rec/football_c.png',1430,640,150,12,'filter:drop-shadow(0 8px 10px #0008)');
+H.insertAdjacentHTML('beforeend',`<div class=a style="left:-60px;top:98px;width:1750px;height:66px;rotate:2.4deg;background:url(fita.webp) left/auto 100% repeat-x;filter:drop-shadow(0 8px 8px #0009)"></div>`);
+[['Episódios',34,812,-3,Y,K],['Programas',262,822,2,K,Y],['Convidados',490,812,-1.5,P,K]].forEach(([t,x,y,g,c,k])=>cartaz(H,x,y,214,60,g,c,`<div class="L nome" style="color:${k}">${t}</div>`,'de',9));
+cartaz(H,1250,786,322,92,-2,V,`<div class="L" style="font:900 italic 46px/1 Arc;font-stretch:112%;color:${P}">Dar o play</div>`,'de',12);
+// interno: episodio
+const I=document.getElementById('i');cartaz(I,-30,-30,620,560,-2,A,let_('NOVA','Anton',470,P),'db',60);cartaz(I,600,-40,540,420,3,P,let_('BASE','Slab',210,K),'be',40);
+cartaz(I,70,70,900,770,-1.2,Y,`<div class=a style="left:46px;top:22px;font:900 210px/.82 Arc;font-stretch:66%;color:${K};letter-spacing:-.03em">TOKIO<br>DK</div><div class=a style="right:44px;top:36px;font:120px/1 Anton;color:${V};text-align:right">1122</div><div class=a style="left:52px;top:470px;width:250px;font:800 30px/1.12 Arc;color:${K}">2h35 de resenha.<br>Rasgue para o próximo.</div>`,'b',40);
+solto(I,'rec/boombox_ht.png',330,330,680,-5,'filter:drop-shadow(0 10px 12px #0007)');
+{let c=cartaz(I,770,560,360,380,-14,V,'','te',50);c.lastChild.innerHTML=let_('RB','Slab',250,P)}{let c=cartaz(I,700,520,170,420,20,P,'','tdbe',34);c.lastChild.style.background='linear-gradient(98deg,#a79f8f,#fffaf0 34%,#d8cfbd 66%,#8a8373)';c.style.filter='drop-shadow(-22px 22px 16px #000a)'}
+// celular
+const M=document.getElementById('m');cartaz(M,-30,-30,340,330,-3,V,cabe('P','SZ Slab',P,340,330),'d',26);cartaz(M,240,-20,300,320,2,Y,cabe('O','SZ Anton',K,266,320),'b',26);cartaz(M,-20,270,290,310,2,P,cabe('D','900 SZ Arc',K,290,310),'',20);cartaz(M,250,280,290,320,-2,K,cabe('P','SZ Anton',Y,256,320),'e',30);cartaz(M,-30,560,300,300,-2,Y,cabe('A','italic 900 SZ Arc',K,280,300),'t',24);cartaz(M,240,570,300,300,1.5,P,cabe('H','SZ Slab',A,266,300),'t',24);
+solto(M,'rec/marble_bust_01_ht.png',120,250,300,5,'filter:drop-shadow(0 8px 10px #0009)');M.insertAdjacentHTML('beforeend',`<div class="a pap" style="left:166px;top:400px;width:206px;height:40px;rotate:0deg;background:${V}"></div><div class=a style="left:-60px;top:640px;width:700px;height:52px;rotate:-7deg;background:url(fita.webp) left/auto 100% repeat-x;filter:drop-shadow(0 8px 8px #0009)"></div>`);
+cartaz(M,40,776,426,92,-1.5,V,`<div class="L" style="font:900 italic 54px/1 Arc;font-stretch:112%;color:${P}">Dar o play</div>`,'de',12);
+})</script>

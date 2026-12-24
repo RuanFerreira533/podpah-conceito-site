@@ -1,0 +1,29 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=base.css><style>
+.q1{background:#ffca22}.q2{background:#d9301f}.q3{background:#100e15}text{font-kerning:none}
+</style><body><div class="q q1" id=h></div><div class="q q2" id=i></div><div class="q q3" id=m></div><script>
+document.fonts.load('900 400px Arc').then(()=>{
+const cv=document.createElement('canvas').getContext('2d');
+// letra esticada ate preencher a caixa, com a grossura escolhida
+function L(t,x,y,w,h,cor,st=100,wg=900){cv.font=`${wg} 400px Arc`;const e=document.createElementNS('http://www.w3.org/2000/svg','svg');e.setAttribute('class','a');e.style.cssText=`left:0;top:0;width:1600px;height:900px;overflow:visible`;e.innerHTML=`<text style="font:${wg} 400px Arc;fill:${cor}">${t}</text>`;document.body.append(e);const q=cv.measureText(t);const bb=e.firstChild.getBBox();
+ const cv2=document.createElement('canvas');cv2.width=900;cv2.height=700;document.body.append(cv2);cv2.style.cssText=`position:absolute;opacity:0`;const c=cv2.getContext('2d');c.font=`${wg} 400px Arc`;const m=c.measureText(t),l=-m.actualBoundingBoxLeft,W=m.actualBoundingBoxRight-l,A=m.actualBoundingBoxAscent,H=A+m.actualBoundingBoxDescent;cv2.remove();
+ e.firstChild.setAttribute('transform',`translate(${x-l*w/W},${y+A*h/H}) scale(${w/W},${h/H})`);return e}
+const K='#100e15',Y='#ffca22',P='#f4efe4',V='#d9301f';
+// hero: seis letras, seis batidas. altura = volume
+const H=document.getElementById('h'),W=[210,330,190,268,360,190],A=[560,730,430,640,860,520];let x=8;
+'PODPAH'.split('').forEach((t,i)=>{const toque=i==4;if(toque){const f=document.createElement('div');f.className='a';f.style.cssText=`left:${x-3}px;top:0;width:${W[i]+6}px;height:900px;background:${K}`;H.append(f)}
+ H.append(L(t,x+3,892-A[i],W[i]-6,A[i],toque?Y:K,[75,100,62,87,112,62][i]));x+=W[i]+7});
+// rastro da letra tocada
+for(let k=1;k<4;k++){const e=L('A',1031+3,892-860-0,354,860,'none',112);e.firstChild.style.cssText+=`;stroke:${Y};stroke-width:${3}px;vector-effect:non-scaling-stroke;opacity:${.0}`;H.append(e)}
+H.insertAdjacentHTML('beforeend',`<div class=a style="left:34px;top:30px;font:800 27px/1.15 Arc;color:${K}">Toque nas letras.<br>Faça a sua batida.</div>
+<div class=a style="left:560px;top:30px;width:260px;font:800 27px/1.15 Arc;color:${K}">O canal mais zika<br>da internet</div>
+<div class=a style="right:0;top:0;width:182px;height:180px;background:${V};display:grid;place-items:center;font:900 italic 36px/.95 Arc;color:${P};text-align:center">Dar o<br>play</div>`);
+// batida gravada: linha de tracos embaixo do dedo
+let s='';const bt=[[0,4,8,12],[2,10],[6,7,14],[4,12],[0,3,6,11],[15]];
+// interno: conversa em volume
+const I=document.getElementById('i');const pal=[['a resenha',24,20,640,120,62],['não tem',690,20,364,120,75],['ROTEIRO',24,158,1030,400,100],['tem',24,576,250,150,62],['AMIGO',296,576,758,300,112],['e microfone',24,744,250,132,62]];
+pal.forEach(([t,x,y,w,h,st],i)=>I.append(L(t,x,y,w,h,i==2?Y:i==4?P:K,st)));
+// celular: letra vira porta
+const M=document.getElementById('m');M.insertAdjacentHTML('beforeend',`<img class=a src=estudio.webp style="height:900px;left:-560px;top:0">`);
+M.style.background=Y;M.firstChild.style.clipPath='ellipse(205px 300px at 813px 450px)';M.append(L('O',-62,70,630,760,K,100,900));
+M.insertAdjacentHTML('beforeend',`<div class=a style="left:24px;top:22px;font:900 34px/1 Arc;color:${K}">Episódios</div><div class=a style="right:24px;bottom:22px;font:900 34px/1 Arc;color:${K}">Solte para entrar</div>`);
+})</script>
