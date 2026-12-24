@@ -8,3 +8,13 @@ Situação: **esperando a escolha do usuário**. Nada programado. O estúdio 3D 
 
 Imagens dos conceitos: artes próprias, objetos do Poly Haven (CC0), fontes do Google Fonts (Archivo, Anton, Alfa Slab One, Bowlby One, Chango). Números e nomes das figurinhas são de exemplo, menos TOKIODK #1122.
 A decidir: usar ou não as capas oficiais dos episódios no lugar dos objetos.
+
+# Nova abertura (24/12/2026): Rasga reprovado, três caminhos novos
+
+Usuário não gostou do Rasga no geral depois de abrir no celular. Situação: **esperando a escolha**. Regra nova: foto real, colorida e limpa; sem textura de papel, sem preto e branco pontilhado, sem borda de figurinha; uma ideia por tela.
+
+1. **Elenco.** Todo mundo junto cruzando o nome gigante. Referência: abertura da A24 (a24films.com), título enorme sobre a foto do elenco.
+2. **Uma pessoa, uma cor.** Um convidado por vez e a tela inteira muda de cor. Referência: COLORS (colorsxstudios.com).
+3. **Letras.** Cada letra de PODPAH é uma faixa com um convidado; passar o mouse ou tocar abre a faixa. Referência: a cor chapada da COLORS com as letras como navegação. Recomendada.
+
+Imagens em `hero-2/`. Falta limpar o recorte do cabelo da Erika Hilton.
