@@ -17,16 +17,16 @@ const PULA = ["pointerdown", "keydown", "wheel", "touchmove"] as const;
 const espera = (ms: number) => new Promise<void>((ok) => { setTimeout(ok, ms); });
 const FIM = { z: 0.16, zoom: 0.94 };
 
-/** Refletor ligando: falha antes de firmar. Espaçado para nunca passar de três piscadas por segundo. */
-const acender = (luz: Luzes, chave: keyof Luzes, ate: number, em: number, tl: gsap.core.Timeline, subida = 0.14) => {
-  tl.to(luz, { [chave]: ate * 0.85, duration: 0.04, ease: "none" }, em).to(luz, { [chave]: ate * 0.06, duration: 0.06, ease: "none" }, em + 0.11)
-    .to(luz, { [chave]: ate, duration: subida, ease: "none" }, em + 0.32);
+/** Luz ligando: falha antes de firmar. Espaçado para nunca passar de três piscadas por segundo. */
+const acender = (luz: Luzes, chave: keyof Luzes, ate: number, em: number, tl: gsap.core.Timeline, falhas = 1, subida = 0.14) => {
+  for (let i = 0; i < falhas; i++, em += 0.36) tl.to(luz, { [chave]: ate * 0.85, duration: 0.04, ease: "none" }, em).to(luz, { [chave]: ate * 0.06, duration: 0.07, ease: "none" }, em + 0.12);
+  tl.to(luz, { [chave]: ate, duration: subida, ease: "none" }, em);
 };
 
 export function Hero() {
   const tela = useRef<HTMLCanvasElement>(null);
   const raiz = useRef<HTMLElement>(null);
-  const escuro = useRef<HTMLDivElement>(null);
+  const sinal = useRef<HTMLDivElement>(null);
   const alvos = useRef<(HTMLButtonElement | null)[]>([]);
   const tv = useRef<HTMLAnchorElement>(null);
   const palco = useRef<Palco | null>(null);
@@ -89,26 +89,32 @@ export function Hero() {
 
     const doc = document.documentElement;
     const visto = () => { doc.dataset.visto = "1"; try { sessionStorage.setItem("visto", "1"); } catch {} };
-    const limpar = () => { vez++; tl?.kill(); PULA.forEach((n) => removeEventListener(n, final)); };
+    const limpar = () => { vez++; tl?.kill(); delete doc.dataset.ligando; PULA.forEach((n) => removeEventListener(n, final)); };
     const final = () => { limpar(); visto(); if (p) Object.assign(p.luz, ACESO); base.z = FIM.z; base.zoom = FIM.zoom; setLigadas({ l1: true, l2: true, l3: true }); setFase(p ? "pronto" : "foto"); };
     const perdeu = (e: Event) => { e.preventDefault(); limpar(); visto(); p = null; setFase("foto"); };
 
-    /** Sala escura que vai acendendo: um refletor, o outro, o teto, a estante e por último a TV. */
+    /** PODPAH sobe e desce como voz enquanto carrega, enche a tela, desliga como TV antiga; atrás, o estúdio já vem piscando. */
     const abertura = async () => {
-      limpar(); delete doc.dataset.visto; setFase("abrindo"); gsap.set(escuro.current, { opacity: 1 });
+      const painel = sinal.current!, letras = [...painel.children] as HTMLElement[];
+      limpar(); delete doc.dataset.visto; delete doc.dataset.ligando; setFase("abrindo");
+      gsap.set([painel, ...letras], { clearProps: "all" });
       const minha = vez;
       PULA.forEach((n) => addEventListener(n, final, { passive: true }));
-      await Promise.all([espera(800), Promise.race([sala, espera(8000)])]);
+      await Promise.all([espera(1700), Promise.race([sala, espera(8000)])]);
       if (minha !== vez) return;
       if (!p) return final();
       const l = p.luz;
       Object.assign(l, APAGADO); base.z = -0.04; base.zoom = 0.92;
-      tl = gsap.timeline({ onComplete: final })
-        .to(escuro.current, { opacity: 0, duration: 0.6, ease: "none" }, 0)
-        .to(base, { z: FIM.z, zoom: FIM.zoom, duration: 5, ease: "sine.inOut" }, 0);
-      acender(l, "l1", ACESO.l1, 0.8, tl, 0.7); acender(l, "l3", ACESO.l3, 1.8, tl, 0.7); acender(l, "l2", ACESO.l2, 2.8, tl, 0.6);
-      tl.to(l, { prat: ACESO.prat, fill: ACESO.fill, lant: ACESO.lant, duration: 0.7, ease: "sine.inOut" }, 3.6)
-        .to(l, { neon: ACESO.neon, duration: 0.6, ease: "power2.out" }, 4.4);
+      tl = gsap.timeline({ onComplete: final });
+      // cada letra sai da altura em que está
+      letras.forEach((e, i) => { const y = new DOMMatrix(getComputedStyle(e).transform).d; e.style.animation = "none"; tl!.fromTo(e, { scaleY: y }, { scaleY: 1, duration: 0.42, ease: "back.out(1.4)" }, i * 0.035); });
+      tl.to(painel, { scaleY: 0.007, duration: 0.24, ease: "power3.in" }, 0.95)
+        .to(painel, { scaleX: 0, duration: 0.22, ease: "power2.in" }, 1.19)
+        .add(() => { doc.dataset.ligando = "1"; }, 1.41)
+        .to(base, { z: FIM.z, zoom: FIM.zoom, duration: 3.9, ease: "sine.inOut" }, 1.2);
+      acender(l, "l1", ACESO.l1, 1.45, tl, 2, 0.4); acender(l, "l3", ACESO.l3, 2.45, tl, 2, 0.4); acender(l, "l2", ACESO.l2, 3.4, tl, 2, 0.4);
+      tl.to(l, { prat: ACESO.prat, fill: ACESO.fill, lant: ACESO.lant, duration: 0.5, ease: "sine.inOut" }, 4.1);
+      acender(l, "neon", ACESO.neon, 4.5, tl, 1, 0.3);
     };
     abrir.current = () => { if (calmo) final(); else abertura(); };
 
@@ -169,7 +175,7 @@ export function Hero() {
       <picture><source media="(max-aspect-ratio: 1/1)" srcSet="/cena/v/foto.webp" /><img className="foto" src="/cena/h/foto.webp" alt="Estúdio de podcast com TV amarela do Podpah, fitas zebradas na parede, mesa comprida com microfones, estante de colecionáveis e cortina preta" fetchPriority="high" /></picture>
       <canvas ref={tela} aria-hidden="true" className={`absolute inset-0 size-full ${fase === "pronto" || fase === "abrindo" ? "" : "invisible"}`} />
 
-      <div ref={escuro} aria-hidden="true" className="entrada"><picture><source media="(max-aspect-ratio: 1/1)" srcSet="/cena/v/escuro.webp" /><img className="foto" src="/cena/h/escuro.webp" alt="" fetchPriority="high" /></picture></div>
+      <div aria-hidden="true" className="entrada"><div ref={sinal} className="sinal">{[..."PODPAH"].map((q, i) => <svg key={i} viewBox="0 0 100 100" preserveAspectRatio="none"><text y="100" textLength="100" lengthAdjust="spacingAndGlyphs">{q}</text></svg>)}</div></div>
 
       {fase === "pronto" && <>
         {LAMPADAS.map((k, i) => <button key={k} ref={(b) => { alvos.current[i] = b; }} type="button" aria-pressed={ligadas[k]} aria-label={NOME[i]} onClick={() => trocar({ ...ligadas, [k]: !ligadas[k] })} className="alvo" />)}

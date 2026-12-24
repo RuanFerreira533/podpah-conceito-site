@@ -98,3 +98,10 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - A seção Programas saiu, porque o mosaico já traz todos os programas dela. Fotos: capas oficiais recortadas por `assets/canais/corta.py`.
 - Movimento reduzido ou sem JavaScript: os canais vêm logo abaixo do estúdio, sem mergulho.
 - Rolagem suave só liga depois de carregar: ligada desde o início, abrir o link direto numa parte às vezes não chegava lá.
+
+## Abertura com as letras no lugar da foto escura (24/12/2026)
+
+- Pedido do usuário: em vez da imagem parada enquanto carrega, uma animação de entrada do site; depois o estúdio já aparece ligando e piscando.
+- PODPAH gigante sobe e desce como nível de voz (podcast). É só CSS, então mexe desde o primeiro instante e serve de carregamento. Quando a cena 3D chega, as letras enchem a tela, ela desliga como TV antiga (vira um risco e some) e as luzes já vêm piscando. A TV liga por último.
+- Combina com o mergulho: o site abre e continua pela TV. No celular em pé, POD em cima e PAH embaixo.
+- Cada luz falha duas vezes, com 0,36 s entre piscadas (menos de três por segundo). `escuro.webp` saiu.
