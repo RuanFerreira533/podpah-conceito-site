@@ -42,3 +42,4 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - Menu único de papel em todas as telas, também no estúdio. O estúdio não recebeu colagem, só o mesmo menu.
 
 - 24/12/2026: usuário aprovou o Rasga limpo como ponto de partida.
+- 24/12/2026: prévia no ar com OK do usuário, para testar no celular e ir ajustando: https://podpah-conceito-coding.vercel.app (Vercel grátis, fora do Google, sem divulgar enquanto não houver OK do Podpah). Atualizar: `vercel deploy --prod` dentro de `site/`.

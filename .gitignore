@@ -8,3 +8,5 @@ site/.next/
 site/next-env.d.ts
 site/*.tsbuildinfo
 __pycache__/
+.vercel/
+.env*
