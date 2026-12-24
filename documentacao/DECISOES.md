@@ -126,3 +126,11 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - **Só dado real:** ficaram de fora "Ao vivo", "Podpah Music" e o slogan do exemplo, porque não foram confirmados. O nome certo é "Rango Brabo". Só Podpah TV e Cortes são canais; os outros são playlists.
 - **Artes próprias:** cartões feitos em `assets/tv/cartoes.py`, letra Knewave (Google Fonts, grátis). Nada foi recortado da imagem de exemplo.
 - **Ordem:** TV, convidados, dupla. A dupla fecha a página.
+
+## Episódios e ambiente por canal (24/12/2026)
+
+- **Pedido:** ele achou a grade "Quem já colou" meio ruim. Queria os últimos episódios de cada categoria, em fileira lateral, e o ambiente mudando junto.
+- **Tudo na mesma tela:** destaque, canais e episódios cabem juntos, para a troca aparecer na hora. A grade de convidados saiu (está no Git, commit `021ef4f`).
+- **Episódios reais:** feed público do YouTube (`lib/feed.ts`), conferido a cada hora pelo servidor. Se o YouTube falhar, entra a cópia `lib/episodios.json`. As capas vêm do servidor de imagens do YouTube.
+- **Ambiente:** `cor`, `tinta`, `texto` em `dados.ts` e o desenho do canal em `public/tv/riscos`. Podcast e Aldeia são amarelos com letra escura.
+- **Escolher não abre:** clicar no canal só escolhe. Quem abre é "Assistir agora", o episódio ou o Enter. O mouse precisa parar no cartão, para não trocar no caminho até os episódios.

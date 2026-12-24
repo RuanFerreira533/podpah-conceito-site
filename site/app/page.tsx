@@ -1,21 +1,23 @@
 import { Hero } from "@/components/hero/Hero";
-import { Convidados } from "@/components/pagina/Convidados";
 import { Dupla } from "@/components/pagina/Dupla";
 import { Menu } from "@/components/pagina/Menu";
 import { TV } from "@/components/pagina/TV";
+import { episodios } from "@/lib/episodios";
 
-export default function Pagina() {
+// confere episódios novos no YouTube a cada hora
+export const revalidate = 3600;
+
+export default async function Pagina() {
   return (
     <main>
       <Menu />
       <div id="estudio" className="mergulho">
         <div className="preso">
           <Hero />
-          <TV />
+          <TV episodios={await episodios()} />
         </div>
         <span id="canais" />
       </div>
-      <Convidados />
       <Dupla />
     </main>
   );

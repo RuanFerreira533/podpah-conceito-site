@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { CANAIS } from "@/lib/dados";
+import { CANAIS, video } from "@/lib/dados";
+import type { Episodio } from "@/lib/feed";
 
 /** Quebra o nome em até duas linhas, o mais iguais possível. */
 const emDuas = (nome: string) => {
@@ -9,10 +10,13 @@ const emDuas = (nome: string) => {
   return cortes.length ? cortes.reduce((a, b) => (maior(b) < maior(a) ? b : a)) : [nome];
 };
 
-/** A tela que passa dentro da TV do estúdio: o destaque mostra o canal escolhido e a fileira anda para o lado. A rolagem que entra na TV está em Hero.tsx. */
-export function TV() {
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+const data = (d: string) => `${+d.slice(8)} de ${MESES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`;
+
+/** A tela que passa dentro da TV do estúdio: o canal escolhido muda o destaque, a cor do ambiente e os últimos episódios. A rolagem que entra na TV está em Hero.tsx. */
+export function TV({ episodios }: { episodios: Episodio[][] }) {
   const [sel, setSel] = useState(0);
-  const trilho = useRef<HTMLUListElement>(null), mexeu = useRef(false), dedo = useRef(false), jaEra = useRef(false), atual = useRef(0);
+  const trilho = useRef<HTMLUListElement>(null), eps = useRef<HTMLUListElement>(null), mexeu = useRef(false), dedo = useRef(false), passando = useRef(0), atual = useRef(0);
   const c = CANAIS[sel], linhas = emDuas(c.titulo ?? c.nome);
 
   const escolher = (i: number, andar = true) => {
@@ -20,6 +24,7 @@ export function TV() {
     const t = trilho.current!, li = t.children[i] as HTMLElement;
     if (andar) t.scrollTo({ left: li.offsetLeft - t.clientWidth / 2 + li.clientWidth / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
+  const andarEps = (d: number) => { mexeu.current = true; eps.current!.scrollBy({ left: d * eps.current!.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); };
   const eu = (i: number, andar?: boolean) => { mexeu.current = true; escolher(i, andar); };
 
   useEffect(() => {
@@ -30,6 +35,8 @@ export function TV() {
       const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
       if (!d || e.altKey || e.ctrlKey || e.metaKey || !naTela()) return;
       e.preventDefault(); mexeu.current = true;
+      const li = document.activeElement?.closest(".tv-eps li");
+      if (li) return ((d > 0 ? li.nextElementSibling : li.previousElementSibling)?.firstElementChild as HTMLElement | null)?.focus();
       const i = (atual.current + d + CANAIS.length) % CANAIS.length;
       escolher(i); if (t.contains(document.activeElement)) (t.children[i].firstElementChild as HTMLElement).focus({ preventScroll: true });
     };
@@ -55,10 +62,11 @@ export function TV() {
 
   return (
     <section aria-label="Canais" className="canais">
-      <div className="tv">
+      <div className={c.texto ? "tv claro" : "tv"} style={{ "--cor": c.cor, "--tinta": c.tinta, "--texto": c.texto ?? "#f4efe4", "--risco": `url(/tv/riscos/${c.arte}.svg)` } as CSSProperties}>
+        <div key={c.arte} aria-hidden="true" className="tv-riscos" />
         <div aria-hidden="true" className="tv-cena">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {CANAIS.map((k, i) => <picture key={k.arte}>{!k.foto && <source media="(max-aspect-ratio: 1/1)" srcSet="/tv/dupla-v.webp" />}<img src={k.foto ? `/canais/${k.foto}.webp` : "/tv/dupla.webp"} alt="" className={i === sel ? "vez" : ""} style={{ objectPosition: `50% ${k.foto ? k.y ?? 22 : 100}%` }} /></picture>)}
+          {CANAIS.map((k, i) => <picture key={k.arte}>{!k.foto && <source media="(max-aspect-ratio: 1/1)" srcSet="/tv/dupla-v.webp" />}<img src={k.foto ? `/canais/${k.foto}.webp` : "/tv/dupla.webp"} alt="" className={i === sel ? "vez" : ""} style={{ objectPosition: `50% ${k.y ?? 22}%` }} /></picture>)}
         </div>
         <div className="tv-destaque">
           <h2 className="sr-only">Canais e programas</h2>
@@ -67,16 +75,16 @@ export function TV() {
           <p className="tv-info">{c.info}</p>
           <a href={c.link} target="_blank" rel="noreferrer" className="tv-play" onFocus={() => { mexeu.current = true; }}><Play />Assistir agora<span className="sr-only">: {c.nome}</span></a>
         </div>
-        <div className="tv-fileira">
+        <div className="tv-fileira tv-canais">
           <button type="button" aria-label="Canal anterior" onClick={() => eu(sel - 1)}><Seta /></button>
           <ul ref={trilho}>
             {CANAIS.map((k, i) => (
               <li key={k.arte} style={{ "--i": i } as CSSProperties}>
                 <a href={k.link} target="_blank" rel="noreferrer" aria-label={`${k.nome}, ${k.info}`} aria-current={i === sel} className="cartao"
                   onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) eu(i); }}
-                  onPointerDown={() => { jaEra.current = i === sel; }}
-                  onPointerMove={(e) => { if (e.pointerType === "mouse" && (e.movementX || e.movementY) && i !== sel) eu(i, false); }}
-                  onClick={(e) => { /* no dedo, o primeiro toque escolhe e o segundo abre */ if (!jaEra.current && matchMedia("(hover: none)").matches) { e.preventDefault(); eu(i); } }}>
+                  onPointerMove={(e) => { /* o mouse precisa parar no cartão: só passar por cima, a caminho dos episódios, não troca */ if (e.pointerType === "mouse" && (e.movementX || e.movementY) && i !== sel) { clearTimeout(passando.current); passando.current = window.setTimeout(() => eu(i, false), 90); } }}
+                  onPointerLeave={() => clearTimeout(passando.current)}
+                  onClick={(e) => { /* clicar escolhe; quem abre é o Assistir agora, o Enter ou o Ctrl */ if (!e.detail || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); clearTimeout(passando.current); eu(i); }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={`/tv/${k.arte}.webp`} alt="" width={720} height={500} />
                   <span aria-hidden="true" className="cartao-play"><Play />Assistir</span>
@@ -85,6 +93,24 @@ export function TV() {
             ))}
           </ul>
           <button type="button" aria-label="Próximo canal" onClick={() => eu(sel + 1)}><Seta /></button>
+        </div>
+        <div className="tv-eps" onPointerMove={(e) => { if (e.movementX || e.movementY) mexeu.current = true; }} onFocus={() => { mexeu.current = true; }}>
+          <div className="eps-topo"><h3 className="pincel">Últimos episódios</h3><a href={c.link} target="_blank" rel="noreferrer">Ver todos<span className="sr-only"> de {c.nome}</span></a></div>
+          <div className="tv-fileira">
+            <button type="button" aria-label="Episódios anteriores" onClick={() => andarEps(-1)}><Seta /></button>
+            <ul key={c.arte} ref={eps} aria-label={`Últimos episódios de ${c.nome}`}>
+              {episodios[sel].map((e, i) => (
+                <li key={e.id} style={{ "--i": Math.min(i, 6) } as CSSProperties}>
+                  <a href={video(e.id)} target="_blank" rel="noreferrer" className="ep">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <span className="capa"><img src={`https://i.ytimg.com/vi/${e.id}/sddefault.jpg`} alt="" width={640} height={480} loading="lazy" referrerPolicy="no-referrer" /></span>
+                    <span className="ep-nome">{e.titulo}</span><time dateTime={e.dia}>{e.n && <b>#{e.n} </b>}{data(e.dia)}</time>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <button type="button" aria-label="Mais episódios" onClick={() => andarEps(1)}><Seta /></button>
+          </div>
         </div>
       </div>
     </section>

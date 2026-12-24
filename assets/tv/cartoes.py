@@ -39,6 +39,11 @@ with sync_playwright() as p:
     for i,c in enumerate(C):
         g.set_content(html(i,c),wait_until='networkidle');g.evaluate('document.fonts.ready');im=Image.open(io.BytesIO(g.screenshot())).convert('RGB');im.save(P+f'tv/{c[0]}.webp',quality=74,method=6);F.append(im)
     b.close()
+# parede clara, que multiplica com a cor do canal, e os riscos do canal
+from PIL import ImageOps
+w=ImageOps.autocontrast(Image.open(P+'vinheta/fundo.webp').convert('L'),cutoff=1).resize((1600,900));w.point(lambda v:round(112+v*.56)).save(P+'tv/parede.webp',quality=60,method=6)
+os.makedirs(P+'tv/riscos',exist_ok=True)
+for c in C: open(P+f'tv/riscos/{c[0]}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 112" width="200" height="200" color="#000" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">{c[6]}</svg>')
 # destaque: a dupla no estudio, deitado e em pé
 def cena(sai,W,H,corte,gente):
     e=Image.open(P+'cena/h/foto.webp').convert('RGB').crop(corte).resize((W,H),Image.LANCZOS).filter(ImageFilter.GaussianBlur(7));e=ImageEnhance.Brightness(e).enhance(.5)
@@ -51,5 +56,4 @@ e=cena('dupla',1400,760,(130,330,640,607),(('mitico-oculos',210,.86,1),('igao-oc
 import numpy as np
 rng=np.random.default_rng(4);n=np.asarray(Image.fromarray((rng.random((130,5))*255).astype('uint8')).resize((900,260),Image.BICUBIC),float)+rng.normal(0,34,(260,900))
 m=Image.new('RGBA',(900,260),(0,0,0,255));m.putalpha(Image.fromarray(np.clip((n-22)*7,0,255).astype('uint8')).filter(ImageFilter.GaussianBlur(.6)));m.rotate(5,Image.BICUBIC).crop((40,45,860,215)).save(P+'tv/pincel.webp',quality=40,method=6)
-f=Image.open(P+'cena/h/foto.webp').convert('RGB').resize((800,450)).filter(ImageFilter.GaussianBlur(11));ImageEnhance.Brightness(ImageEnhance.Color(f).enhance(1.3)).enhance(.6).save(P+'tv/fundo.webp',quality=60)
 S=Image.new('RGB',(1880,930));[S.paste(im.resize((310,215)),(k%6*313,k//6*218)) for k,im in enumerate(F)];S.paste(e.resize((790,429)),(0,440));S.paste(Image.open(P+'tv/dupla-v.webp').resize((380,477)),(800,440));S.save(sys.argv[1]);print(sum(os.path.getsize(P+'tv/'+f) for f in os.listdir(P+'tv'))//1024,'KB')
