@@ -23,3 +23,14 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - Agora é a sala da foto, em perspectiva: estante preta à esquerda, TV amarela e fitas no cimento ao fundo, mesa maciça comprida com quatro cadeiras, cortina preta à direita, teto preto com perfilados, dois refletores e câmeras penduradas.
 - A TV faz o papel do letreiro na abertura. O mascote do Podpah não foi copiado: a tela usa o logo oval.
 - Os bonecos da estante são criação própria; os objetos escaneados são do Poly Haven (CC0). A foto é só referência e não entra no site.
+
+## Conceito Rasga (24/12/2026)
+
+- Usuário escolheu **1 Rasga** e autorizou usar as capas reais dos episódios.
+- `/` é o muro: hero, episódios, convidados, programas e porta do estúdio. `/estudio` é a sala 3D aprovada, sem mudança na cena.
+- O rasgo é Canvas 2D próprio (`lib/papel.ts`, geometria em `lib/lingua.ts`), sem biblioteca nova. Só desenha quando algo se mexe: 5 ms por quadro durante o puxão no PC de teste.
+- Celular: puxar de lado rasga, subir o dedo rola a página. Toque simples também rasga. Teclado tem botão para tudo; com movimento reduzido o papel some sem animação.
+- Troca de página: View Transitions do navegador com recorte rasgado. Sem suporte, link comum.
+- Fotos: capas do canal oficial, recortadas do fundo no próprio PC (rembg) e em retícula. Só entraram convidados sozinhos na capa, porque as capas em grupo têm texto sobre as pessoas.
+- Dados do canal lidos em 24/12/2026 (`lib/dados.ts`). São fixos, não se atualizam sozinhos.
+- Uso das capas em site público depende do Podpah: a página segue com `noindex` e sem publicação.
