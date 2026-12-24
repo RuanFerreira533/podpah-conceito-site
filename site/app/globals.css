@@ -43,7 +43,9 @@ body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
 .rodape { width: fit-content; padding: 2px 8px; margin: 0 -8px; background: #08070bb8; }
 
 /* ---------- página ---------- */
-html { scroll-behavior: smooth; --barra: 56px; }
+html { --barra: 56px; }
+/* só depois de carregar: suave desde o início, o link direto para uma parte às vezes não chegava */
+html[data-suave] { scroll-behavior: smooth; }
 @media (min-width: 768px) { html { scroll-padding-top: var(--barra); } }
 .titulo { font-weight: 900; font-stretch: 125%; line-height: 0.95; letter-spacing: -0.045em; }
 .num { font-weight: 700; font-stretch: 110%; font-size: clamp(0.95rem, 1.2vw, 1.2rem); }
@@ -112,7 +114,7 @@ html:not([data-visto]) .chega { visibility: hidden; }
 
 /* a turma: cada um alinhado pelo rosto; no celular ela é mais larga que a tela e corre de lado */
 .multidao { --l: max(100vw, min(150svh, 1500px)); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding-top: calc(var(--l) * 0.02); }
-@media (max-width: 767px) { .multidao, #programas { border-bottom: var(--barra) solid var(--color-noite); } }
+@media (max-width: 767px) { .multidao { border-bottom: var(--barra) solid var(--color-noite); } }
 .fila { --a: calc(var(--l) * 0.205); position: relative; display: flex; width: var(--l); height: calc(var(--l) * 0.09); padding-inline: calc(var(--l) * 0.012); }
 .fila:last-child { height: calc(var(--a) - 4px); }
 .fila:nth-child(2) { padding-inline: calc(var(--l) * 0.034); }
@@ -128,8 +130,60 @@ html:not([data-visto]) .chega { visibility: hidden; }
 .pessoa a:hover img, .pessoa a:focus-visible img, .aceso img { scale: 1.13; mask-image: none; }
 .pessoa a:hover .nome, .pessoa a:focus-visible .nome, .aceso .nome { opacity: 1; }
 
-.faixa { display: flex; align-items: center; justify-content: space-between; gap: 5vw; padding: clamp(20px, 2.6vw, 48px) 16px; }
-@media (min-width: 768px) { .faixa { padding-inline: 32px; } }
-.faixa .titulo { font-size: clamp(1.7rem, 7.2vw, 9rem); transition: translate 0.35s cubic-bezier(0.2, 1, 0.3, 1); }
-.faixa:hover .titulo, .faixa:focus-visible .titulo { translate: 2.5vw 0; }
-.faixa:focus-visible { outline-offset: -8px; outline-color: currentColor; box-shadow: none; }
+/* rolar entra na TV: a tela fica presa e --p (0 a 1) vem de Hero.tsx. Sem JavaScript ou com movimento reduzido, os canais vêm logo abaixo */
+.mergulho { --tela: max(100svh, 340px); position: relative; }
+#canais { position: absolute; top: calc(100% - var(--tela)); }
+@media (min-width: 768px) { #canais { scroll-margin-top: calc(var(--barra) * -1); } }
+.canais { position: relative; height: var(--tela); overflow: hidden; background: var(--color-fita); }
+.mosaico { height: 100%; display: grid; grid: repeat(3, minmax(0, 1fr)) / repeat(5, minmax(0, 1fr)); padding-top: var(--barra); }
+.canal { position: relative; display: flex; flex-direction: column; overflow: hidden; outline-offset: -6px; }
+.canal:first-of-type { grid-area: span 2 / span 2; }
+.canal:focus-visible { box-shadow: none; outline-width: 5px; z-index: 1; }
+.imagem { flex: 1; min-height: 0; overflow: hidden; }
+.imagem img { width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--y, 22%); animation: respira 9s calc(var(--i) * -1.7s) ease-in-out infinite alternate; transition: scale 0.35s cubic-bezier(0.2, 1, 0.3, 1); }
+@keyframes respira { from { transform: scale(1.02) translateX(-0.8%); } to { transform: scale(1.12) translateX(2%); } }
+.canal:hover img, .canal:focus-visible img { scale: 1.1; }
+.tarja { display: flex; flex-direction: column; gap: 4px; padding: clamp(8px, 0.8vw, 16px) clamp(10px, 1vw, 20px); background: var(--fundo); color: var(--tinta); }
+.nome-c { font-weight: 900; font-stretch: 118%; font-size: clamp(0.95rem, 1.5vw, 2rem); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.info-c { font-weight: 700; font-size: clamp(0.8rem, 0.9vw, 1.1rem); line-height: 1.1; }
+.canal:first-of-type .nome-c { font-size: clamp(1.6rem, 4vw, 5.4rem); }
+.canal:first-of-type .info-c { font-size: clamp(0.9rem, 1.4vw, 1.7rem); }
+.cor-fita { --fundo: var(--color-fita); --tinta: var(--color-noite); }
+.cor-verm { --fundo: var(--color-verm); --tinta: #fff; }
+.cor-azul { --fundo: var(--color-azul); --tinta: #fff; }
+.cor-verde { --fundo: var(--color-verde); --tinta: #fff; }
+.cor-papel { --fundo: var(--color-papel); --tinta: var(--color-noite); }
+.cor-noite { --fundo: var(--color-noite); --tinta: var(--color-fita); }
+@media (max-width: 767px) {
+  .mosaico { grid: repeat(6, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr)); padding: 0 0 var(--barra); }
+  .canal:first-of-type { grid-area: auto; }
+  .tarja { padding: 6px 10px; gap: 2px; }
+  .canal .nome-c, .canal:first-of-type .nome-c { font-size: clamp(0.7rem, 3.55vw, 1.3rem); }
+  .canal .info-c, .canal:first-of-type .info-c { font-size: 0.8rem; }
+}
+@media (max-width: 1100px) { .nome-c { white-space: normal; } }
+/* tablet em pé */
+@media (min-width: 768px) and (max-aspect-ratio: 1/1) {
+  .mosaico { grid: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); }
+  .canal:first-of-type { grid-area: auto; }
+  .canal .nome-c, .canal:first-of-type .nome-c { font-size: clamp(1.1rem, 2.35vw, 2rem); }
+  .canal .info-c, .canal:first-of-type .info-c { font-size: 0.95rem; }
+}
+/* celular deitado */
+@media (min-width: 600px) and (max-height: 500px) {
+  .mosaico { grid: repeat(2, minmax(0, 1fr)) / repeat(6, minmax(0, 1fr)); }
+  .canal:first-of-type { grid-area: auto; }
+  .tarja { padding: 6px 8px; gap: 2px; }
+  .canal .nome-c, .canal:first-of-type .nome-c { font-size: 0.86rem; white-space: normal; }
+  .canal .info-c, .canal:first-of-type .info-c { font-size: 0.75rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mergulho { height: calc(var(--tela) + 190svh); }
+  .preso { --p: 0; position: sticky; top: 0; height: var(--tela); overflow: hidden; }
+  .preso .canais { position: absolute; inset: 0; opacity: clamp(0, (var(--p) - 0.32) * 8, 1); pointer-events: none; }
+  .preso[data-dentro="tv"] .canais { pointer-events: auto; }
+  .preso .canal { opacity: clamp(0, (var(--p) - 0.38 - var(--i) * 0.02) * 14, 1); }
+  .sai { opacity: clamp(0, 1 - var(--p) * 7, 1); }
+  .preso:is([data-dentro="indo"], [data-dentro="tv"]) .sai * { pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .imagem img { animation: none; } }

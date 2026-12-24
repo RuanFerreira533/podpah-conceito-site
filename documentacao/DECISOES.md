@@ -88,3 +88,13 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - Pedido do usuário: "faz animação só da sala escura e ir ascendendo quando entra no site". Saíram a dupla em porta e as faixas caindo (`lib/faixas.ts`).
 - Sequência: sala apagada, refletor da esquerda, da direita, teto, estante e por último a TV. Cada lâmpada falha uma vez e sobe de laranja para branco; a câmera avança devagar.
 - `cena/*/escuro.webp` (cerca de 20 KB) mostra a sala apagada desde o primeiro instante, enquanto a cena 3D carrega. O título fica escondido por CSS até tudo acender.
+
+## Entrada aprovada e mergulho na TV (24/12/2026)
+
+- Entrada só com a sala acendendo: aprovada ("ficou top").
+- Pedido do usuário: ao rolar, o zoom vai na televisão como se entrasse nela e cai direto numa parte com todos os canais.
+- A tela fica presa (`.mergulho` em `globals.css`) e a rolagem controla a câmera (`mergulho()` em `lib/geometria.ts`, com teste). O mosaico de canais já é a página de verdade, recortada no retângulo da TV: quando ela cobre a tela, você já está nele, sem troca.
+- Conferido no YouTube em 24/12/2026: canais do próprio Podpah são só dois, Podpah TV e Cortes Podpah [OFICIAL]. Quebrada F.C., Rango Brabo e os outros são listas do canal principal; canais avulsos com esses nomes são de fã. "Podpah Melhores Momentos" é gerido por uma agência e ficou de fora.
+- A seção Programas saiu, porque o mosaico já traz todos os programas dela. Fotos: capas oficiais recortadas por `assets/canais/corta.py`.
+- Movimento reduzido ou sem JavaScript: os canais vêm logo abaixo do estúdio, sem mergulho.
+- Rolagem suave só liga depois de carregar: ligada desde o início, abrir o link direto numa parte às vezes não chegava lá.

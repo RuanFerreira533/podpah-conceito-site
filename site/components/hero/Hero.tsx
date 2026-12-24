@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { projetar } from "@/lib/geometria";
+import { mergulho, projetar } from "@/lib/geometria";
 import { baixar, Palco, type Luzes } from "@/lib/palco";
 
 // Conferido no canal em 24/12/2026.
@@ -38,10 +38,10 @@ export function Hero() {
   const aceso = ligadas.l1 || ligadas.l2 || ligadas.l3;
 
   useEffect(() => {
-    const el = tela.current!, caixa = raiz.current!;
+    const el = tela.current!, caixa = raiz.current!, cova = caixa.closest<HTMLElement>(".mergulho")!, preso = cova.querySelector<HTMLElement>(".preso")!, canais = cova.querySelector<HTMLElement>(".canais")!;
     const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fino = matchMedia("(pointer: fine)").matches;
-    let vivo = true, quadro = 0, antes = 0, tl: gsap.core.Timeline | null = null, visivel = true, lentos = 0, contados = 0, vez = 0;
+    let vivo = true, quadro = 0, antes = 0, tl: gsap.core.Timeline | null = null, visivel = true, lentos = 0, contados = 0, vez = 0, desce = -1;
     let lay: "h" | "v" = innerWidth / innerHeight > 1 ? "h" : "v";
     const mouse = { x: 0, y: 0, em: -9 }, base = { z: FIM.z, zoom: FIM.zoom };
     let p: Palco | null = null;
@@ -50,33 +50,48 @@ export function Hero() {
 
     const laco = (ms: number) => {
       quadro = requestAnimationFrame(laco);
-      if (!p || !visivel) return;
+      if (!visivel) return;
       const t = ms / 1000, dt = Math.min(0.05, t - antes || 0.016); antes = t;
+      // quanto a rolagem já entrou na TV; no fim sobra um pouco de rolagem com os canais parados
+      const alvo = calmo ? 0 : Math.min(1, Math.max(0, -cova.getBoundingClientRect().top / ((cova.offsetHeight - preso.offsetHeight) * 0.88)));
+      desce = desce < 0 || Math.abs(alvo - desce) < 0.002 ? alvo : desce + (alvo - desce) * (1 - Math.exp(-dt * 11));
+      const q = desce * desce * (3 - 2 * desce), W = caixa.clientWidth, H = caixa.clientHeight;
+      preso.style.setProperty("--p", desce.toFixed(4)); preso.dataset.dentro = desce > 0.45 ? "tv" : desce > 0.08 ? "indo" : "sala";
+      // os canais moram dentro da tela da TV e crescem junto com ela
+      const recortar = (x0: number, y0: number, x1: number, y1: number) => {
+        const s = Math.min(1, Math.max((x1 - x0) / W, (y1 - y0) / H));
+        canais.style.clipPath = desce === 1 ? "" : `inset(${Math.max(0, y0)}px ${Math.max(0, W - x1)}px ${Math.max(0, H - y1)}px ${Math.max(0, x0)}px)`;
+        (canais.firstElementChild as HTMLElement).style.transform = s === 1 ? "" : `translate(${(x0 + x1 - W) / 2}px,${(y0 + y1 - H) / 2}px) scale(${s})`;
+      };
+      if (!p) { if (!calmo) recortar((W / 2) * (1 - q), (H / 2) * (1 - q), (W / 2) * (1 + q), (H / 2) * (1 + q)); return; }
+      if (desce === 1) { recortar(0, 0, W, H); return; }
       // aparelho lento: baixa a resolução em vez de travar
       if (dt > 0.024) lentos++; if (++contados === 60) { if (lentos > 24 && p.escala > 0.5) p.escala *= 0.8; lentos = contados = 0; }
       const parado = !fino || t - mouse.em > 6;
       // a câmera nunca para: passeia sozinha e, com o mouse, soma os dois
       const dx = calmo ? 0 : Math.sin(t * 0.5) * 0.95, dy = calmo ? 0 : Math.sin(t * 0.37) * 0.8;
-      const ax = calmo || parado ? dx : mouse.x * 0.65 + dx * 0.35, ay = calmo || parado ? dy : mouse.y * 0.65 + dy * 0.35;
+      const solto = 1 - q, ax = solto * (calmo || parado ? dx : mouse.x * 0.65 + dx * 0.35), ay = solto * (calmo || parado ? dy : mouse.y * 0.65 + dy * 0.35);
       const k = 1 - Math.exp(-dt * 3.2), kl = 1 - Math.exp(-dt * 9);
       p.cam.x += (ax * (lay === "h" ? 0.085 : 0.035) - p.cam.x) * k;
       p.cam.y += (ay * (lay === "h" ? 0.03 : 0.015) - p.cam.y) * k;
       p.mira.x += ((parado ? ax * 0.9 : mouse.x) - p.mira.x) * kl; p.mira.y += ((parado ? ay * 0.6 : mouse.y) - p.mira.y) * kl;
-      p.cam.z = base.z + (calmo ? 0 : Math.sin(t * 0.42) * 0.035); p.cam.zoom = base.zoom;
+      p.cam.z = base.z + (calmo ? 0 : Math.sin(t * 0.42) * 0.035) + q * 0.5; p.cam.zoom = base.zoom; p.cam.desvio = undefined;
+      if (q) Object.assign(p.cam, mergulho(p.cena, p.cam, el.clientWidth / el.clientHeight, q));
       p.desenhar(t);
       // os alvos clicáveis acompanham a câmera
-      const w = el.clientWidth, h = el.clientHeight, a = w / h, em = (q: [number, number, number]) => { const [x, y] = projetar(p!.cena, q, p!.cam, a); return [x * w, y * h]; };
+      const w = el.clientWidth, h = el.clientHeight, a = w / h, em = (q: [number, number, number]): [number, number] => { const [x, y] = projetar(p!.cena, q, p!.cam, a); return [x * w, y * h]; };
       const fora = (x: number, y: number) => x < 0 || y < 8 || x > w || y > h;
       p.cena.lampadas.forEach((q, i) => { const b = alvos.current[i]; if (!b) return; const [x, y] = em(q), r = Math.max(44, (0.42 / (q[2] - p!.cam.z) / (p!.cena.tan[1] * 2)) * h * (a > 1 ? 1 : 0.9)); b.style.cssText = `transform:translate(${x}px,${y}px);width:${r}px;height:${r}px;visibility:${fora(x, y) ? "hidden" : "visible"}`; });
       const cx = (b: HTMLElement | null, q: [number, number, number][]) => { if (!b) return; const [x0, y0] = em(q[0]), [x1, y1] = em(q[1]); b.style.cssText = `transform:translate(${x0}px,${y0}px);width:${x1 - x0}px;height:${y1 - y0}px;visibility:${fora((x0 + x1) / 2, (y0 + y1) / 2) ? "hidden" : "visible"}`; };
       cx(tv.current, p.cena.tv);
+      if (!calmo) recortar(...em(p.cena.tv[0]), ...em(p.cena.tv[1]));
     };
 
     const doc = document.documentElement;
     const visto = () => { doc.dataset.visto = "1"; try { sessionStorage.setItem("visto", "1"); } catch {} };
     const limpar = () => { vez++; tl?.kill(); PULA.forEach((n) => removeEventListener(n, final)); };
     const final = () => { limpar(); visto(); if (p) Object.assign(p.luz, ACESO); base.z = FIM.z; base.zoom = FIM.zoom; setLigadas({ l1: true, l2: true, l3: true }); setFase(p ? "pronto" : "foto"); };
-    const perdeu = (e: Event) => { e.preventDefault(); cancelAnimationFrame(quadro); limpar(); visto(); p = null; setFase("foto"); };
+    const perdeu = (e: Event) => { e.preventDefault(); limpar(); visto(); p = null; setFase("foto"); };
 
     /** Sala escura que vai acendendo: um refletor, o outro, o teto, a estante e por último a TV. */
     const abertura = async () => {
@@ -102,7 +117,6 @@ export function Hero() {
       if (!vivo) return;
       p = new Palco(el, d); palco.current = p; Object.assign(p.luz, doc.dataset.visto ? ACESO : APAGADO);
       el.addEventListener("webglcontextlost", perdeu);
-      quadro = requestAnimationFrame(laco);
       addEventListener("pointermove", mover, { passive: true }); addEventListener("pointerdown", mover, { passive: true }); addEventListener("resize", girar);
       if (doc.dataset.visto) setFase("pronto");
     };
@@ -110,11 +124,20 @@ export function Hero() {
     // girou o celular: troca para a cena feita para o outro formato
     const girar = () => { if ((innerWidth / innerHeight > 1 ? "h" : "v") !== lay) location.reload(); };
 
+    // pelo teclado: o foco leva a rolagem para onde o item está
+    const focar = (e: FocusEvent) => {
+      if (calmo) return;
+      const nosCanais = canais.contains(e.target as Node);
+      if (nosCanais ? desce < 0.9 : desce > 0.08) (nosCanais ? document.getElementById("canais")! : cova).scrollIntoView({ behavior: "instant" });
+    };
+    preso.addEventListener("focusin", focar);
+
+    quadro = requestAnimationFrame(laco);
     const sala = montar().catch(() => { p = null; if (vivo && doc.dataset.visto) setFase("foto"); });
     if (calmo) visto(); else if (!doc.dataset.visto) abertura();
 
     return () => {
-      vivo = false; limpar(); cancelAnimationFrame(quadro); vista.disconnect(); el.removeEventListener("webglcontextlost", perdeu); p?.destruir(); palco.current = null;
+      vivo = false; limpar(); cancelAnimationFrame(quadro); vista.disconnect(); preso.removeEventListener("focusin", focar); el.removeEventListener("webglcontextlost", perdeu); p?.destruir(); palco.current = null;
       removeEventListener("pointermove", mover); removeEventListener("pointerdown", mover); removeEventListener("resize", girar);
     };
   }, []);
@@ -142,7 +165,7 @@ export function Hero() {
   const vem = `chega ease-out ${dentro ? "transition-[opacity,translate] duration-700 opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`;
 
   return (
-    <section ref={raiz} id="estudio" aria-label="Estúdio" className="relative h-svh min-h-[340px] w-full overflow-hidden bg-[#08070b] select-none">
+    <section ref={raiz} aria-label="Estúdio" className="relative h-svh min-h-[340px] w-full overflow-hidden bg-[#08070b] select-none">
       <picture><source media="(max-aspect-ratio: 1/1)" srcSet="/cena/v/foto.webp" /><img className="foto" src="/cena/h/foto.webp" alt="Estúdio de podcast com TV amarela do Podpah, fitas zebradas na parede, mesa comprida com microfones, estante de colecionáveis e cortina preta" fetchPriority="high" /></picture>
       <canvas ref={tela} aria-hidden="true" className={`absolute inset-0 size-full ${fase === "pronto" || fase === "abrindo" ? "" : "invisible"}`} />
 
@@ -153,6 +176,7 @@ export function Hero() {
         <a ref={tv} href={EPISODIO.link} target="_blank" rel="noreferrer" aria-label={`Assistir ${EPISODIO.nome} no canal`} className="absolute left-0 top-0" />
       </>}
 
+      <div className="sai pointer-events-none absolute inset-0">
       <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_top,#08070bf2,#08070bb8_58%,transparent)] lg:h-[40%] lg:bg-[radial-gradient(75%_100%_at_0%_100%,#08070be6,transparent),radial-gradient(45%_90%_at_100%_100%,#08070bd9,transparent)] transition-opacity duration-1000 ${dentro ? "opacity-90" : "opacity-0"}`} />
 
       <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b from-[#08070bd9] via-[#08070b80] to-transparent transition-opacity duration-1000 ${dentro ? "opacity-100" : "opacity-0"}`} />
@@ -171,6 +195,7 @@ export function Hero() {
             <p className="rodape text-[13px] leading-snug">Conceito da CODING, sem vínculo com o Podpah. {fase !== "foto" && <button ref={rever} type="button" onClick={() => { voltar.current = true; abrir.current(); }} className="pointer-events-auto cursor-pointer py-1 font-bold underline underline-offset-4 motion-reduce:hidden">Rever abertura</button>}</p>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

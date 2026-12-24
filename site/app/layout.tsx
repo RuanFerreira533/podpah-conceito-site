@@ -17,8 +17,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" className={fonte.variable} suppressHydrationWarning>
       <head>
         {/* antes de pintar: quem já viu a abertura, ou chegou por âncora, entra direto */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("visto")||location.hash)document.documentElement.dataset.visto="1"}catch{}` }} />
-        <noscript><style>{".entrada{display:none}.chega{visibility:visible!important}"}</style></noscript>
+        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("visto")||location.hash)document.documentElement.dataset.visto="1"}catch{}addEventListener("load",()=>setTimeout(()=>{document.documentElement.dataset.suave="1"},300))` }} />
+        <noscript><style>{".entrada{display:none}.chega{visibility:visible!important}.mergulho{height:auto!important}.preso{position:static!important;height:auto!important;overflow:visible!important}.preso .canais{position:relative!important;opacity:1!important;pointer-events:auto!important}.preso .canal{opacity:1!important}"}</style></noscript>
       </head>
       <body>{children}</body>
     </html>

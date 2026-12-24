@@ -8,7 +8,7 @@ precision highp float; precision highp sampler2D;
 in vec2 s; out vec4 o;
 uniform sampler2D aLamp,aProp,aNeon,aPrat,aFill,aGeo,aAlb,bLamp,bProp,bNeon,bPrat,bFill,bGeo,bAlb,bAlfa;
 uniform vec2 tanV,tanC,limA,limB; uniform vec3 cam; uniform vec4 escA,escB;
-uniform vec3 wL; uniform vec4 wO; uniform vec4 lant; uniform float t,expo; uniform vec4 tv;
+uniform vec3 wL; uniform vec4 wO; uniform vec4 lant; uniform float t,expo; uniform vec4 tv; uniform vec2 desvio;
 float prof(sampler2D g,vec2 uv,vec2 l){ return 1./(texture(g,uv).b*(1./l.x-1./l.y)+1./l.y); }
 vec2 achar(sampler2D g,vec2 l,vec2 d,out float z){
   vec2 uv=.5+d/tanC*.5; z=prof(g,uv,l);
@@ -27,7 +27,7 @@ vec3 lanterna(sampler2D g,sampler2D al,vec2 uv,float z){
 vec3 filme(vec3 c){ return c*(2.51*c+.03)/(c*(2.43*c+.59)+.14); }
 float ruido(vec2 p){ return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453); }
 void main(){
-  vec2 d=s*tanV; float za,zb;
+  vec2 d=s*tanV+desvio; float za,zb;
   vec2 a=achar(aGeo,limA,d,za), b=achar(bGeo,limB,d,zb);
   vec3 f=lampada(lin(aLamp,a,escA.x),texture(aProp,a).rgb)+lin(aNeon,a,escA.y)*wO.x+lin(aPrat,a,escA.z)*wO.y+lin(aFill,a,escA.w)*wO.z+lanterna(aGeo,aAlb,a,za);
   vec3 r=lampada(lin(bLamp,b,escB.x),texture(bProp,b).rgb)+lin(bNeon,b,escB.y)*wO.x+lin(bPrat,b,escB.z)*wO.y+lin(bFill,b,escB.w)*wO.z;
@@ -93,7 +93,7 @@ export class Palco {
       return p;
     };
     this.pr = prog(V, F);
-    for (const n of ["tanV", "tanC", "limA", "limB", "cam", "escA", "escB", "wL", "wO", "lant", "t", "expo", "tv"]) this.u[n] = gl.getUniformLocation(this.pr, n);
+    for (const n of ["tanV", "tanC", "limA", "limB", "cam", "escA", "escB", "wL", "wO", "lant", "t", "expo", "tv", "desvio"]) this.u[n] = gl.getUniformLocation(this.pr, n);
     gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
     const textura = (i: number, im: ImageBitmap) => {
       gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
@@ -123,7 +123,7 @@ export class Palco {
     gl.viewport(0, 0, w, h);
     const asp = this.aspecto, tv = abertura(c, asp, this.cam.zoom), e = c.escala;
     gl.useProgram(this.pr); gl.bindVertexArray(this.vq);
-    gl.uniform2f(u.tanV, tv[0], tv[1]); gl.uniform2f(u.tanC, c.tan[0], c.tan[1]);
+    gl.uniform2f(u.tanV, tv[0], tv[1]); gl.uniform2f(u.desvio, ...(this.cam.desvio ?? [0, 0])); gl.uniform2f(u.tanC, c.tan[0], c.tan[1]);
     gl.uniform2f(u.limA, ...c.lim.fundo); gl.uniform2f(u.limB, ...c.lim.frente);
     gl.uniform3f(u.cam, this.cam.x, this.cam.y, this.cam.z);
     gl.uniform4f(u.escA, e.fundo_lamp, e.fundo_neon, e.fundo_prat, e.fundo_fill);
