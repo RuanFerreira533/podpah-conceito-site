@@ -1,4 +1,4 @@
-# desenha os cartoes dos canais e o destaque da dupla (navegador -> webp)
+# desenha os cartoes dos canais (navegador -> webp); as fotos de quem apresenta saem de assets/canais
 import base64, io, os, sys
 from PIL import Image, ImageFilter, ImageEnhance, ImageDraw
 from playwright.sync_api import sync_playwright
@@ -44,16 +44,7 @@ from PIL import ImageOps
 w=ImageOps.autocontrast(Image.open(P+'vinheta/fundo.webp').convert('L'),cutoff=1).resize((1600,900));w.point(lambda v:round(112+v*.56)).save(P+'tv/parede.webp',quality=60,method=6)
 os.makedirs(P+'tv/riscos',exist_ok=True)
 for c in C: open(P+f'tv/riscos/{c[0]}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 112" width="200" height="200" color="#000" stroke="#000" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">{c[6]}</svg>')
-# destaque: a dupla no estudio, deitado e em pé
-def cena(sai,W,H,corte,gente):
-    e=Image.open(P+'cena/h/foto.webp').convert('RGB').crop(corte).resize((W,H),Image.LANCZOS).filter(ImageFilter.GaussianBlur(7));e=ImageEnhance.Brightness(e).enhance(.5)
-    for f,x,alt,y in gente:
-        a=Image.open(P+f'dupla/{f}.webp').convert('RGBA');s=alt*H/a.height;a=a.resize((round(a.width*s),round(a.height*s)),Image.LANCZOS);z=a.split()[3];o=(x,round(y*H)-a.height)
-        som=Image.new('L',(W,H),0);som.paste(z,(o[0]-14,o[1]+10));e=Image.composite(Image.new('RGB',(W,H),0),e,som.filter(ImageFilter.GaussianBlur(26)).point(lambda v:v*.6));e.paste(ImageEnhance.Brightness(a.convert('RGB')).enhance(.94),o,z)
-    e.save(P+f'tv/{sai}.webp',quality=78,method=6);return e
-cena('dupla-v',900,900,(60,300,420,660),(('igao-oculos',-40,.74,.96),('mitico-oculos',340,.64,1)))
-e=cena('dupla',1400,760,(130,330,640,607),(('mitico-oculos',210,.86,1),('igao-oculos',680,.92,1)))
 import numpy as np
 rng=np.random.default_rng(4);n=np.asarray(Image.fromarray((rng.random((130,5))*255).astype('uint8')).resize((900,260),Image.BICUBIC),float)+rng.normal(0,34,(260,900))
 m=Image.new('RGBA',(900,260),(0,0,0,255));m.putalpha(Image.fromarray(np.clip((n-22)*7,0,255).astype('uint8')).filter(ImageFilter.GaussianBlur(.6)));m.rotate(5,Image.BICUBIC).crop((40,45,860,215)).save(P+'tv/pincel.webp',quality=40,method=6)
-S=Image.new('RGB',(1880,930));[S.paste(im.resize((310,215)),(k%6*313,k//6*218)) for k,im in enumerate(F)];S.paste(e.resize((790,429)),(0,440));S.paste(Image.open(P+'tv/dupla-v.webp').resize((380,477)),(800,440));S.save(sys.argv[1]);print(sum(os.path.getsize(P+'tv/'+f) for f in os.listdir(P+'tv'))//1024,'KB')
+S=Image.new('RGB',(1880,436));[S.paste(im.resize((310,215)),(k%6*313,k//6*218)) for k,im in enumerate(F)];S.save(sys.argv[1]);print(sum(os.path.getsize(P+'tv/'+f) for f in os.listdir(P+'tv'))//1024,'KB')

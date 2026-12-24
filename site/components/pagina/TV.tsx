@@ -64,11 +64,11 @@ export function TV({ episodios }: { episodios: Episodio[][] }) {
     <section aria-label="Canais" className="canais">
       <div className={c.texto ? "tv claro" : "tv"} style={{ "--cor": c.cor, "--tinta": c.tinta, "--texto": c.texto ?? "#f4efe4", "--risco": `url(/tv/riscos/${c.arte}.svg)` } as CSSProperties}>
         <div key={c.arte} aria-hidden="true" className="tv-riscos" />
-        <div aria-hidden="true" className="tv-cena">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          {CANAIS.map((k, i) => <picture key={k.arte}>{!k.foto && <source media="(max-aspect-ratio: 1/1)" srcSet="/tv/dupla-v.webp" />}<img src={k.foto ? `/canais/${k.foto}.webp` : "/tv/dupla.webp"} alt="" className={i === sel ? "vez" : ""} style={{ objectPosition: `50% ${k.y ?? 22}%` }} /></picture>)}
-        </div>
         <div className="tv-destaque">
+          <div aria-hidden="true" className="tv-cena">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {CANAIS.map((k, i) => <img key={k.arte} src={`/canais/${k.arte}.webp`} alt="" width={1080} height={720} className={i === sel ? "vez" : ""} />)}
+          </div>
           <h2 className="sr-only">Canais e programas</h2>
           {!sel && <Coroa />}
           <p key={c.nome} className="tv-nome pincel" style={{ "--c": Math.max(...linhas.map((l) => l.length)), "--n": linhas.length } as CSSProperties}>{linhas.map((l) => <span key={l}>{l} </span>)}</p>

@@ -134,3 +134,10 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - **Episódios reais:** feed público do YouTube (`lib/feed.ts`), conferido a cada hora pelo servidor. Se o YouTube falhar, entra a cópia `lib/episodios.json`. As capas vêm do servidor de imagens do YouTube.
 - **Ambiente:** `cor`, `tinta`, `texto` em `dados.ts` e o desenho do canal em `public/tv/riscos`. Podcast e Aldeia são amarelos com letra escura.
 - **Escolher não abre:** clicar no canal só escolhe. Quem abre é "Assistir agora", o episódio ou o Enter. O mouse precisa parar no cartão, para não trocar no caminho até os episódios.
+
+## Quem apresenta em cada canal (24/12/2026)
+
+- **Pedido:** no celular o nome tampava o rosto, e cada canal devia ter pelo menos a foto dos apresentadores.
+- **Fotos:** saíram os convidados e entrou quem apresenta, recortado sem fundo sobre a cor do canal. Quem é quem vem dos créditos e do nome escrito na capa: `assets/canais/fontes.md`. Recorte em `gente.py`, montagem em `monta.py`.
+- **Rosto livre:** em pé, a foto ocupa só o que sobra acima do nome. O texto pega no máximo a barra da roupa, que já some em degradê.
+- **Botão e número na mesma linha** no celular, para dar mais altura à foto.
