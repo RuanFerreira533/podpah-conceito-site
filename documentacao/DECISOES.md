@@ -105,3 +105,11 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - PODPAH gigante sobe e desce como nível de voz (podcast). É só CSS, então mexe desde o primeiro instante e serve de carregamento. Quando a cena 3D chega, as letras enchem a tela, ela desliga como TV antiga (vira um risco e some) e as luzes já vêm piscando. A TV liga por último.
 - Combina com o mergulho: o site abre e continua pela TV. No celular em pé, POD em cima e PAH embaixo.
 - Cada luz falha duas vezes, com 0,36 s entre piscadas (menos de três por segundo). `escuro.webp` saiu.
+
+## Abertura "Começaremos em breve" (24/12/2026)
+
+- As letras esticadas foram reprovadas ("animação feia"). O usuário pediu para partir de um exemplo real, com a cara do Podpah.
+- Referência principal: a tela de espera que abre os episódios no YouTube, vista nos episódios 807 (Igão) e 797 (Mítico). Fundo preto gasto com poeira, foto na moldura amarela com cruzes de registro, selo redondo, título cheio e vazado, tarja com o nome embaralhando, código de barras, zebra e clarão de filme queimado. Refeita do zero em código; o mascote do selo não foi copiado, entrou um microfone simples.
+- Passagem: a moldura da foto cresce até virar o site, como em raviklaassens.com e balanskitchen.pl (vistos no Awwwards).
+- Convidados rápidos, Igão e Mítico no fim e com mais tempo, porque são os principais. Fundo vermelho neles, para a letra amarela não sumir.
+- Com internet lenta os convidados repetem até a sala chegar. Código em `components/hero/Vinheta.tsx`; fotos em `assets/vinheta/gera.py`.

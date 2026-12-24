@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { mergulho, projetar } from "@/lib/geometria";
+import { abrirMoldura, passar, Vinheta } from "./Vinheta";
 import { baixar, Palco, type Luzes } from "@/lib/palco";
 
 // Conferido no canal em 24/12/2026.
@@ -26,7 +27,7 @@ const acender = (luz: Luzes, chave: keyof Luzes, ate: number, em: number, tl: gs
 export function Hero() {
   const tela = useRef<HTMLCanvasElement>(null);
   const raiz = useRef<HTMLElement>(null);
-  const sinal = useRef<HTMLDivElement>(null);
+  const vinheta = useRef<HTMLDivElement>(null);
   const alvos = useRef<(HTMLButtonElement | null)[]>([]);
   const tv = useRef<HTMLAnchorElement>(null);
   const palco = useRef<Palco | null>(null);
@@ -93,28 +94,23 @@ export function Hero() {
     const final = () => { limpar(); visto(); if (p) Object.assign(p.luz, ACESO); base.z = FIM.z; base.zoom = FIM.zoom; setLigadas({ l1: true, l2: true, l3: true }); setFase(p ? "pronto" : "foto"); };
     const perdeu = (e: Event) => { e.preventDefault(); limpar(); visto(); p = null; setFase("foto"); };
 
-    /** PODPAH sobe e desce como voz enquanto carrega, enche a tela, desliga como TV antiga; atrás, o estúdio já vem piscando. */
+    /** A tela de espera do Podpah enquanto carrega; a moldura abre e o estúdio já vem piscando. */
     const abertura = async () => {
-      const painel = sinal.current!, letras = [...painel.children] as HTMLElement[];
-      limpar(); delete doc.dataset.visto; delete doc.dataset.ligando; setFase("abrindo");
-      gsap.set([painel, ...letras], { clearProps: "all" });
+      const painel = vinheta.current!;
+      limpar(); delete doc.dataset.visto; setFase("abrindo");
       const minha = vez;
       PULA.forEach((n) => addEventListener(n, final, { passive: true }));
-      await Promise.all([espera(1700), Promise.race([sala, espera(8000)])]);
+      await passar(painel, Promise.race([sala, espera(8000)]), () => minha === vez);
       if (minha !== vez) return;
       if (!p) return final();
       const l = p.luz;
       Object.assign(l, APAGADO); base.z = -0.04; base.zoom = 0.92;
       tl = gsap.timeline({ onComplete: final });
-      // cada letra sai da altura em que está
-      letras.forEach((e, i) => { const y = new DOMMatrix(getComputedStyle(e).transform).d; e.style.animation = "none"; tl!.fromTo(e, { scaleY: y }, { scaleY: 1, duration: 0.42, ease: "back.out(1.4)" }, i * 0.035); });
-      tl.to(painel, { scaleY: 0.007, duration: 0.24, ease: "power3.in" }, 0.95)
-        .to(painel, { scaleX: 0, duration: 0.22, ease: "power2.in" }, 1.19)
-        .add(() => { doc.dataset.ligando = "1"; }, 1.41)
-        .to(base, { z: FIM.z, zoom: FIM.zoom, duration: 3.9, ease: "sine.inOut" }, 1.2);
-      acender(l, "l1", ACESO.l1, 1.45, tl, 2, 0.4); acender(l, "l3", ACESO.l3, 2.45, tl, 2, 0.4); acender(l, "l2", ACESO.l2, 3.4, tl, 2, 0.4);
-      tl.to(l, { prat: ACESO.prat, fill: ACESO.fill, lant: ACESO.lant, duration: 0.5, ease: "sine.inOut" }, 4.1);
-      acender(l, "neon", ACESO.neon, 4.5, tl, 1, 0.3);
+      abrirMoldura(painel, tl);
+      tl.add(() => { doc.dataset.ligando = "1"; }, 1.55).to(base, { z: FIM.z, zoom: FIM.zoom, duration: 3.6, ease: "sine.inOut" }, 0.6);
+      acender(l, "l1", ACESO.l1, 0.5, tl, 2, 0.4); acender(l, "l3", ACESO.l3, 1.6, tl, 2, 0.4); acender(l, "l2", ACESO.l2, 2.5, tl, 2, 0.4);
+      tl.to(l, { prat: ACESO.prat, fill: ACESO.fill, lant: ACESO.lant, duration: 0.5, ease: "sine.inOut" }, 3.2);
+      acender(l, "neon", ACESO.neon, 3.6, tl, 1, 0.3);
     };
     abrir.current = () => { if (calmo) final(); else abertura(); };
 
@@ -175,7 +171,7 @@ export function Hero() {
       <picture><source media="(max-aspect-ratio: 1/1)" srcSet="/cena/v/foto.webp" /><img className="foto" src="/cena/h/foto.webp" alt="Estúdio de podcast com TV amarela do Podpah, fitas zebradas na parede, mesa comprida com microfones, estante de colecionáveis e cortina preta" fetchPriority="high" /></picture>
       <canvas ref={tela} aria-hidden="true" className={`absolute inset-0 size-full ${fase === "pronto" || fase === "abrindo" ? "" : "invisible"}`} />
 
-      <div aria-hidden="true" className="entrada"><div ref={sinal} className="sinal">{[..."PODPAH"].map((q, i) => <svg key={i} viewBox="0 0 100 100" preserveAspectRatio="none"><text y="100" textLength="100" lengthAdjust="spacingAndGlyphs">{q}</text></svg>)}</div></div>
+      <Vinheta ref={vinheta} />
 
       {fase === "pronto" && <>
         {LAMPADAS.map((k, i) => <button key={k} ref={(b) => { alvos.current[i] = b; }} type="button" aria-pressed={ligadas[k]} aria-label={NOME[i]} onClick={() => trocar({ ...ligadas, [k]: !ligadas[k] })} className="alvo" />)}
