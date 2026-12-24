@@ -117,7 +117,7 @@ html:not([data-visto]):not([data-ligando]) .preso { z-index: 50; }
 @keyframes zebra { to { transform: translateY(34.2px); } }
 .v-barras { position: absolute; left: 0; top: 44%; width: clamp(14px, 2.2vw, 40px); height: 15%; background: repeating-linear-gradient(var(--color-fita) 0 2px, transparent 2px 5px, var(--color-fita) 5px 9px, transparent 9px 11px, var(--color-fita) 11px 12px, transparent 12px 16px); opacity: 0.75; }
 .v-palco { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-.v-quadro { position: relative; flex: none; width: calc(var(--v) * 0.8); height: var(--v); outline: 2px solid var(--color-fita); }
+.v-quadro { position: relative; flex: none; width: calc(var(--v) * 0.8); height: var(--v); outline: 2px solid var(--color-fita); background: linear-gradient(#ee3f2a, #a81b0f); }
 /* cruzes de registro nos cantos */
 .v-quadro::before { --c: var(--color-fita); content: ""; position: absolute; inset: calc(var(--v) * -0.055); background:
   linear-gradient(var(--c) 0 0) 0 calc(var(--v) * 0.03) / 4% 1px, linear-gradient(var(--c) 0 0) 100% calc(var(--v) * 0.03) / 4% 1px, linear-gradient(var(--c) 0 0) 0 calc(100% - var(--v) * 0.03) / 4% 1px, linear-gradient(var(--c) 0 0) 100% calc(100% - var(--v) * 0.03) / 4% 1px,
@@ -129,7 +129,7 @@ html:not([data-visto]):not([data-ligando]) .preso { z-index: 50; }
 .v-selo { position: relative; z-index: 2; align-self: flex-start; flex: none; margin: calc((100svh - var(--v)) / 2 + var(--v) * 0.06) calc(var(--v) * -0.11) 0 calc(var(--v) * -0.91); width: calc(var(--v) * 0.22); aspect-ratio: 1; border-radius: 50%; background: var(--color-fita); color: var(--color-noite); animation: selo 2.4s ease-in-out infinite alternate; }
 .v-selo svg { width: 100%; fill: var(--color-noite); } .v-selo path:last-child { stroke: var(--color-noite); }
 @keyframes selo { from { rotate: -14deg; } to { rotate: 12deg; } }
-.v-texto { position: relative; z-index: 1; flex: none; display: flex; flex-direction: column; width: calc(var(--v) * 1.12); margin-left: calc(var(--v) * 0.56); font-size: calc(var(--v) * 0.2); font-weight: 800; font-stretch: 62%; line-height: 0.92; white-space: nowrap; }
+.v-texto { position: relative; z-index: 1; flex: none; display: flex; flex-direction: column; width: calc(var(--v) * 1.12); margin-left: calc(var(--v) * 0.73); font-size: calc(var(--v) * 0.2); font-weight: 800; font-stretch: 62%; line-height: 0.92; white-space: nowrap; }
 .v-texto b { font-weight: inherit; }
 .v-vazado { font-size: 1.52em; line-height: 0.9; color: transparent; -webkit-text-stroke: max(1px, 0.012em) var(--color-fita); }
 .v-tarja { display: grid; place-items: center; margin-top: 0.12em; height: 1.02em; font-size: 0.86em; background: var(--color-fita); color: var(--color-noite); clip-path: polygon(0 7%, 6% 0, 19% 5%, 34% 1%, 52% 6%, 71% 0, 88% 5%, 100% 2%, 99.3% 38%, 100% 70%, 99.2% 97%, 83% 100%, 64% 95%, 47% 100%, 29% 95%, 12% 100%, 0.6% 96%, 0 60%, 0.7% 30%); }

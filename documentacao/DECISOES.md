@@ -113,3 +113,7 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - Passagem: a moldura da foto cresce até virar o site, como em raviklaassens.com e balanskitchen.pl (vistos no Awwwards).
 - Convidados rápidos, Igão e Mítico no fim e com mais tempo, porque são os principais. Fundo vermelho neles, para a letra amarela não sumir.
 - Com internet lenta os convidados repetem até a sala chegar. Código em `components/hero/Vinheta.tsx`; fotos em `assets/vinheta/gera.py`.
+
+### Ajuste: só a dupla (24/12/2026)
+
+- "Ficou legal, mas tem muita gente": saíram os convidados. Na moldura só Igão e Mítico; os programas aparecem na tarja (Quebrada F.C., Podpah Visita, Rango Brabo, Podpaquera) e fecha com os dois juntos.

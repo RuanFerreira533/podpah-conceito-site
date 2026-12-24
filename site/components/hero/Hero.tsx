@@ -168,7 +168,7 @@ export function Hero() {
 
   return (
     <section ref={raiz} aria-label="Estúdio" className="relative h-svh min-h-[340px] w-full overflow-hidden bg-[#08070b] select-none">
-      <picture><source media="(max-aspect-ratio: 1/1)" srcSet="/cena/v/foto.webp" /><img className="foto" src="/cena/h/foto.webp" alt="Estúdio de podcast com TV amarela do Podpah, fitas zebradas na parede, mesa comprida com microfones, estante de colecionáveis e cortina preta" fetchPriority="high" /></picture>
+      <picture><source media="(max-aspect-ratio: 1/1)" srcSet="/cena/v/foto.webp" /><img className="foto" src="/cena/h/foto.webp" alt="Estúdio de podcast com TV amarela do Podpah, fitas zebradas na parede, mesa comprida com microfones, estante de colecionáveis e cortina preta" /></picture>
       <canvas ref={tela} aria-hidden="true" className={`absolute inset-0 size-full ${fase === "pronto" || fase === "abrindo" ? "" : "invisible"}`} />
 
       <Vinheta ref={vinheta} />

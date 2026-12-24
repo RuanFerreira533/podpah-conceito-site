@@ -2,8 +2,9 @@ import type { Ref } from "react";
 import gsap from "gsap";
 
 // Refaz a tela "Começaremos em breve" que abre os episódios do Podpah. Fotos: assets/vinheta/gera.py
-const GENTE = [["zico", "Zico"], ["leao", "Rafael Leão"], ["erika", "Erika Hilton"], ["neto", "Craque Neto"], ["deborah", "Deborah Secco"], ["igao", "Igão"], ["mitico", "Mítico"]] as const;
-const CONVIDADOS = 5, LETRAS = "ABCDEFGHJKLMNPQRSTUVXZ$%&#0123456789";
+// Só a dupla aparece; os programas entram na tarja.
+const PASSOS = [["igao", "Igão"], ["mitico", "Mítico"], ["igao2", "Quebrada F.C."], ["mitico2", "Podpah Visita"], ["igao3", "Rango Brabo"], ["mitico3", "Podpaquera"], ["dupla", "Igão e Mítico"]] as const;
+const PROGRAMAS = [2, 3, 4, 5], LETRAS = "ABCDEFGHJKLMNPQRSTUVXZ$%&#0123456789";
 const espera = (ms: number) => new Promise<void>((ok) => { setTimeout(ok, ms); });
 
 export function Vinheta({ ref }: { ref: Ref<HTMLDivElement> }) {
@@ -14,17 +15,17 @@ export function Vinheta({ ref }: { ref: Ref<HTMLDivElement> }) {
       <div className="v-palco">
         <div className="v-quadro">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {GENTE.map(([f], i) => <img key={f} src={`/vinheta/${f}.webp`} alt="" fetchPriority={i ? "auto" : "high"} className={i ? "" : "vez"} />)}
+          {PASSOS.map(([f], i) => <img key={f} src={`/vinheta/${f}.webp`} alt="" fetchPriority={i ? "auto" : "high"} className={i ? "" : "vez"} />)}
         </div>
         <span className="v-selo"><svg viewBox="0 0 100 100"><path d="M50 20a13 13 0 0 1 13 13v17a13 13 0 0 1-26 0V33a13 13 0 0 1 13-13Z" /><path d="M28 48a22 22 0 0 0 44 0M50 70v12M36 83h28M38 34h24M38 42h24M38 50h24" fill="none" stroke="currentColor" strokeWidth="5" /></svg></span>
-        <div className="v-texto"><b>Começaremos</b><b className="v-vazado">em breve</b><b className="v-tarja"><span>{GENTE[0][1]}</span></b><em className="v-oval">Podpah</em></div>
+        <div className="v-texto"><b>Começaremos</b><b className="v-vazado">em breve</b><b className="v-tarja"><span>{PASSOS[0][1]}</span></b><em className="v-oval">Podpah</em></div>
       </div>
       <i className="v-moldura" /><i className="v-queima" />
     </div>
   );
 }
 
-/** Passa os convidados até a sala chegar e fecha em Igão e Mítico. `vale` diz se a abertura ainda é esta. */
+/** Igão, Mítico, os programas até a sala chegar, e fecha com os dois juntos. `vale` diz se a abertura ainda é esta. */
 export async function passar(raiz: HTMLElement, sala: Promise<unknown>, vale: () => boolean) {
   const fotos = [...raiz.querySelectorAll<HTMLImageElement>(".v-quadro img")], nome = raiz.querySelector<HTMLElement>(".v-tarja span")!;
   gsap.set(raiz.querySelectorAll(".v-fundo, .v-quadro, .v-moldura, .v-selo, .v-texto > *, .v-zebra, .v-barras, .v-queima"), { clearProps: "all" });
@@ -34,12 +35,13 @@ export async function passar(raiz: HTMLElement, sala: Promise<unknown>, vale: ()
     await Promise.race([fotos[i].decode().catch(() => {}), espera(2500)]);
     if (!vale() || !fotos[i].naturalWidth) return espera(60);
     fotos.forEach((f, k) => f.classList.toggle("vez", k === i));
-    const certo = GENTE[i][1].toUpperCase();
+    const certo = PASSOS[i][1].toUpperCase();
     for (let n = 0; n <= 5 && vale(); n++) { nome.textContent = [...certo].map((c, k) => (c === " " || k < (n / 5) * certo.length ? c : LETRAS[Math.floor(Math.random() * LETRAS.length)])).join(""); await espera(ms / 9); }
     await espera((ms / 9) * 3);
   };
-  for (let i = 0; vale() && (i < CONVIDADOS || !chegou); i++) await mostrar(i % CONVIDADOS, 380);
-  await mostrar(CONVIDADOS, 720); await mostrar(CONVIDADOS + 1, 720);
+  await mostrar(0, 560); await mostrar(1, 560);
+  for (let i = 0; vale() && (i < PROGRAMAS.length || !chegou); i++) await mostrar(PROGRAMAS[i % PROGRAMAS.length], 380);
+  await mostrar(6, 800);
 }
 
 /** Clarão de filme, os letreiros saem e a moldura cresce até virar o site. */
