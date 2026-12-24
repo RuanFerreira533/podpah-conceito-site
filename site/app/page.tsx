@@ -1,8 +1,8 @@
 import { Hero } from "@/components/hero/Hero";
-import { Canais } from "@/components/pagina/Canais";
 import { Convidados } from "@/components/pagina/Convidados";
 import { Dupla } from "@/components/pagina/Dupla";
 import { Menu } from "@/components/pagina/Menu";
+import { TV } from "@/components/pagina/TV";
 
 export default function Pagina() {
   return (
@@ -11,12 +11,12 @@ export default function Pagina() {
       <div id="estudio" className="mergulho">
         <div className="preso">
           <Hero />
-          <Canais />
+          <TV />
         </div>
         <span id="canais" />
       </div>
-      <Dupla />
       <Convidados />
+      <Dupla />
     </main>
   );
 }

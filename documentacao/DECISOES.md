@@ -117,3 +117,12 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 ### Ajuste: só a dupla (24/12/2026)
 
 - "Ficou legal, mas tem muita gente": saíram os convidados. Na moldura só Igão e Mítico; os programas aparecem na tarja (Quebrada F.C., Podpah Visita, Rango Brabo, Podpaquera) e fecha com os dois juntos.
+
+## A tela da TV (24/12/2026)
+
+- **Pedido:** a TV com cara de aplicativo, no estilo do exemplo (`referencias/capturas/tv-exemplo-do-usuario.png`): canais andando para o lado e, para baixo, os convidados.
+- **Troca:** o mosaico saiu. Entrou `TV.tsx`: destaque com foto e nome em pincel, fileira de 12 cartões e, logo abaixo, "Quem já colou" (`Convidados.tsx`) no mesmo estilo.
+- **Navegar:** mouse por cima ou setas da tela, setas do teclado e arrastar com o dedo. No toque, o primeiro escolhe e o segundo abre. Sozinha, passa um canal a cada 5 s até alguém mexer; com movimento reduzido, não passa.
+- **Só dado real:** ficaram de fora "Ao vivo", "Podpah Music" e o slogan do exemplo, porque não foram confirmados. O nome certo é "Rango Brabo". Só Podpah TV e Cortes são canais; os outros são playlists.
+- **Artes próprias:** cartões feitos em `assets/tv/cartoes.py`, letra Knewave (Google Fonts, grátis). Nada foi recortado da imagem de exemplo.
+- **Ordem:** TV, convidados, dupla. A dupla fecha a página.

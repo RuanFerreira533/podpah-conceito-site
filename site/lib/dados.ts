@@ -12,19 +12,19 @@ export const ULTIMO = { id: "Nv-X16VbC6s", n: 1118 };
 
 const lista = (id: string) => `https://www.youtube.com/playlist?list=${id}`;
 /** Os dois canais do próprio Podpah e os programas, que são listas do canal principal. Canais avulsos com o nome dos programas são de fã. */
-export const CANAIS: { nome: string; info: string; foto: string; y?: number; cor: string; link: string }[] = [
-  { nome: "Podpah TV", info: "10,4 mi de inscritos", foto: "tv", cor: "fita", link: CANAL },
-  { nome: "Cortes Podpah", info: "3,04 mi de inscritos", foto: "cortes", y: 78, cor: "verm", link: "https://www.youtube.com/@CortesPodpahOFICIAL" },
-  { nome: "Quebrada F.C.", info: "448 vídeos", foto: "quebrada", cor: "azul", link: lista("PLaE_mZALZ0V022Brufr_s9KDRdpV_ge8n") },
-  { nome: "Rango Brabo", info: "152 vídeos", foto: "rango", cor: "papel", link: lista("PLaE_mZALZ0V35Fu896C85Kulz_ZBmmCoK") },
-  { nome: "Podpah Podcast", info: "1.137 episódios", foto: "podcast", y: 88, cor: "noite", link: lista("PLaE_mZALZ0V2E0lVJowee_oerd3OMvyJu") },
-  { nome: "Podpah Visita", info: "128 vídeos", foto: "visita", cor: "verde", link: lista("PLaE_mZALZ0V2Y0MaVP_HgdDJ-g7mLX_V-") },
-  { nome: "Batalha da Aldeia", info: "128 vídeos", foto: "aldeia", cor: "fita", link: lista("PLaE_mZALZ0V0YaGGaU4c0Z8U5q9POLfHr") },
-  { nome: "Podpaquera", info: "45 vídeos", foto: "paquera", cor: "verm", link: lista("PLaE_mZALZ0V3Ah2tE7rsmLhz9C0-aDNUd") },
-  { nome: "Falha de Cobertura", info: "41 vídeos", foto: "falha", cor: "papel", link: lista("PLaE_mZALZ0V3lAEAvIfZC-aKf2ATIY3uy") },
-  { nome: "Liga X1", info: "9 vídeos", foto: "x1", cor: "azul", link: lista("PLaE_mZALZ0V3iCHckHkOCmAA0kQXI4p6d") },
-  { nome: "O Brabo da Cozinha", info: "6 vídeos", foto: "cozinha", cor: "noite", link: lista("PLaE_mZALZ0V1AEuk17xiXnpJHKfCdGfNA") },
-  { nome: "Bate ou Regaça", info: "6 vídeos", foto: "regaca", cor: "verde", link: lista("PLYl-q6mJr8NE") },
+export const CANAIS: { nome: string; titulo?: string; info: string; arte: string; foto?: string; y?: number; link: string }[] = [
+  { nome: "Podpah TV", titulo: "Podpah", info: "10,4 mi de inscritos", arte: "tv", link: CANAL },
+  { nome: "Cortes Podpah", info: "3,04 mi de inscritos", arte: "cortes", foto: "cortes", y: 78, link: "https://www.youtube.com/@CortesPodpahOFICIAL" },
+  { nome: "Quebrada F.C.", info: "448 vídeos", arte: "quebrada", foto: "quebrada", link: lista("PLaE_mZALZ0V022Brufr_s9KDRdpV_ge8n") },
+  { nome: "Rango Brabo", info: "152 vídeos", arte: "rango", foto: "rango", link: lista("PLaE_mZALZ0V35Fu896C85Kulz_ZBmmCoK") },
+  { nome: "Podpah Podcast", info: "1.137 episódios", arte: "podcast", foto: "podcast", y: 88, link: lista("PLaE_mZALZ0V2E0lVJowee_oerd3OMvyJu") },
+  { nome: "Podpah Visita", info: "128 vídeos", arte: "visita", foto: "visita", link: lista("PLaE_mZALZ0V2Y0MaVP_HgdDJ-g7mLX_V-") },
+  { nome: "Batalha da Aldeia", info: "128 vídeos", arte: "aldeia", foto: "aldeia", link: lista("PLaE_mZALZ0V0YaGGaU4c0Z8U5q9POLfHr") },
+  { nome: "Podpaquera", info: "45 vídeos", arte: "paquera", foto: "paquera", link: lista("PLaE_mZALZ0V3Ah2tE7rsmLhz9C0-aDNUd") },
+  { nome: "Falha de Cobertura", info: "41 vídeos", arte: "falha", foto: "falha", link: lista("PLaE_mZALZ0V3lAEAvIfZC-aKf2ATIY3uy") },
+  { nome: "Liga X1", info: "9 vídeos", arte: "x1", foto: "x1", link: lista("PLaE_mZALZ0V3iCHckHkOCmAA0kQXI4p6d") },
+  { nome: "O Brabo da Cozinha", info: "6 vídeos", arte: "cozinha", foto: "cozinha", link: lista("PLaE_mZALZ0V1AEuk17xiXnpJHKfCdGfNA") },
+  { nome: "Bate ou Regaça", info: "6 vídeos", arte: "regaca", foto: "regaca", link: lista("PLYl-q6mJr8NE") },
 ];
 
 /** Todos sozinhos na capa. `w` para 460 de altura; `cx` é onde fica o rosto, para alinhar a fileira. */
