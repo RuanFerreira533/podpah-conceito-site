@@ -16,8 +16,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={fonte.variable} suppressHydrationWarning>
       <head>
-        {/* antes de pintar: quem já viu a abertura entra direto */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("visto"))document.documentElement.dataset.visto="1"}catch{}` }} />
+        {/* antes de pintar: quem já viu a abertura, ou chegou por outra página ou âncora, entra direto */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("visto")||location.hash||location.pathname!="/")document.documentElement.dataset.visto="1"}catch{}` }} />
+        <noscript><style>{".entrada{display:none}"}</style></noscript>
       </head>
       <body>{children}</body>
     </html>

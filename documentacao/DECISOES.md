@@ -59,3 +59,10 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - Mouse, toque ou Tab escolhe um lado: ele cresce, muda de cor, a foto séria vira a de óculos e o clique abre o episódio só dele (807 e 797).
 - Quem é quem vem do título dos vídeos do canal, nunca do rosto. Fotos das capas 807, 797 e 1094. A capa corta o topo do cabelo reto; o recorte arredonda (`assets/dupla/acaba.py`).
 - As seis letras com convidados saíram: convidado agora só em "Quem já colou" (código das Letras no commit `ce34a6e`).
+
+## Estúdio como primeira tela, com entrada (24/12/2026)
+
+- Pedido do usuário: "deixa essa parte do estúdio como o hero e a animação q vc fez faz de entrada logo quando entra no site ja fica a tela tremendo e aparece o studio como se tivesse se abrindo".
+- Entrada (`Entrada.tsx`): a dupla ocupa a tela tremendo, põe os óculos, a tela racha na divisa e abre como porta no estúdio. Cerca de 2 a 3 s com internet boa; espera as fotos por no máximo 4 s. Só na primeira entrada da visita; toque, tecla ou rolagem pula. Não roda com movimento reduzido, sem JavaScript nem quando se chega por âncora.
+- A dupla interativa continua, logo abaixo do estúdio. `Metade.tsx` é o miolo usado nos dois lugares.
+- O tremor fica no conteúdo, não na caixa: tremendo a caixa inteira, aparecia uma fresta nas bordas.
