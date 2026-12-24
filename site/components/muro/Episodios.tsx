@@ -7,9 +7,9 @@ import { Papel } from "@/lib/papel";
 import { usarPapel } from "./usarPapel";
 
 const { noite: K, fita: Y, papel: P, verm: V, azul: A } = COR;
-const ESTILO: { fundo: string; nome: string; num: string; bola: string; letra: Letra }[] = [
-  { fundo: Y, nome: K, num: V, bola: V, letra: "arc" }, { fundo: V, nome: Y, num: P, bola: K, letra: "anton" }, { fundo: A, nome: P, num: Y, bola: Y, letra: "slab" }, { fundo: P, nome: V, num: K, bola: Y, letra: "anton" },
-  { fundo: K, nome: Y, num: P, bola: V, letra: "arc" }, { fundo: Y, nome: V, num: K, bola: K, letra: "slab" }, { fundo: P, nome: A, num: V, bola: V, letra: "arc" },
+const ESTILO: { fundo: string; nome: string; num: string; letra: Letra }[] = [
+  { fundo: Y, nome: K, num: V, letra: "arc" }, { fundo: V, nome: Y, num: P, letra: "anton" }, { fundo: A, nome: P, num: Y, letra: "slab" }, { fundo: P, nome: V, num: K, letra: "anton" },
+  { fundo: K, nome: Y, num: P, letra: "arc" }, { fundo: Y, nome: V, num: K, letra: "slab" }, { fundo: P, nome: A, num: V, letra: "arc" },
 ];
 
 /** Cada episódio é um cartaz inteiro. Arrancou, aparece o próximo, sem fim. */
@@ -26,14 +26,11 @@ export function Episodios() {
         const e = EPISODIOS[n % EPISODIOS.length], s = ESTILO[n % ESTILO.length], foto = gente[n % gente.length], deitado = w > h, direita = n % 2 === 0;
         g.fillStyle = s.fundo; g.fillRect(0, 0, w, h);
         const fh = deitado ? Math.min(h * 0.8, (w * 0.56 * foto.height) / foto.width) : Math.min(h * 0.5, (w * 1.12 * foto.height) / foto.width), fw = (fh * foto.width) / foto.height, fx = deitado ? (direita ? w - fw * 1.02 : -fw * 0.02) : (w - fw) / 2;
-        // retícula crescendo atrás da pessoa
-        g.fillStyle = s.bola; const cx = fx + fw / 2, cy = h - fh * 0.45, passo = Math.max(13, h / 52);
-        for (let y = 0; y < h; y += passo) for (let x = (Math.round(y / passo) % 2) * passo * 0.5; x < w; x += passo) { const r = (1 - Math.hypot(x - cx, y - cy) / (fh * 0.95)) * passo * 0.72; if (r > 0.6) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } }
         const m = w * 0.028, topo = h * (deitado ? 0.05 : 0.04), alt = h * (deitado ? 0.6 : 0.4), linhas = e.linhas, lh = alt / linhas.length;
         linhas.forEach((t, k) => encher(g, t, s.letra, s.nome, m, topo + k * lh, w - 2 * m, lh - h * 0.018));
         const nw = deitado ? w * 0.27 : w * 0.42, nh = h * (deitado ? 0.13 : 0.07); encher(g, String(e.n), "anton", s.num, deitado && !direita ? w - nw - m : m, topo + alt + h * 0.015, nw, nh);
         g.save(); g.shadowColor = "#0007"; g.shadowBlur = 14; g.shadowOffsetY = 8; g.drawImage(foto, fx, h - fh + 2, fw, fh); g.restore();
-        amassar(g, tex, w, h, 0.42, n + 1);
+        amassar(g, tex, w, h, 0.26, n + 1);
       },
     }) };
   });

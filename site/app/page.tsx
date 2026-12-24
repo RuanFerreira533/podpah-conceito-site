@@ -1,5 +1,6 @@
 import { Convidados } from "@/components/muro/Convidados";
 import { Episodios } from "@/components/muro/Episodios";
+import { Menu } from "@/components/muro/Menu";
 import { Muro } from "@/components/muro/Muro";
 import { Porta } from "@/components/muro/Porta";
 import { Programas } from "@/components/muro/Programas";
@@ -8,11 +9,7 @@ import { EPISODIOS, video } from "@/lib/dados";
 export default function Pagina() {
   return (
     <main>
-      <nav aria-label="Seções" className="fixed inset-x-2 bottom-3 z-40 flex justify-center gap-1.5 md:inset-x-auto md:bottom-7 md:left-1/2 md:-translate-x-1/2 md:gap-2">
-        <a className="tira tira-nav -rotate-2 bg-fita text-noite" href="#episodios">Episódios</a>
-        <a className="tira tira-nav rotate-1 bg-azul text-papel" href="#convidados">Convidados</a>
-        <a className="tira tira-nav -rotate-1 bg-papel text-noite" href="#programas">Programas</a>
-      </nav>
+      <Menu className="bottom-3 md:bottom-6" />
       <Muro />
       <Episodios />
       <Convidados />

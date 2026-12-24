@@ -1,4 +1,4 @@
-import { contorno, dente, Furos, naLingua, type Lingua } from "./lingua.ts";
+import { contorno, Furos, naLingua, type Lingua } from "./lingua.ts";
 
 type Tela = HTMLCanvasElement;
 type Camada = { tela: Tela; furos: Furos };
@@ -102,22 +102,6 @@ export class Papel {
       this.soltar(); return false;
     };
     this.acordar();
-  }
-
-  /** Abre um buraco pronto, sem animação. */
-  furar(x: number, y: number, rx: number, ry: number) {
-    const s = ++this.semente, pt = (k: number) => Array.from({ length: 110 }, (_, i): [number, number] => {
-      const a = (i / 110) * Math.PI * 2, r = 1 + Math.sin(a * 3 + s) * 0.07 + Math.sin(a * 5 + 1) * 0.06 + Math.sin(a * 11 + s) * 0.03 + dente(i, s) * 0.035 + k * (0.65 + 0.5 * dente(i, s + 4));
-      return [x + Math.cos(a) * rx * r, y + Math.sin(a) * ry * r];
-    });
-    for (let i = 0; i < this.pilha.length - 1; i++) {
-      const c = this.pilha[i], g = c.tela.getContext("2d")!, m = i ? 0.9 : 1;
-      g.save(); g.translate(x, y); g.scale(m, m); g.translate(-x, -y);
-      g.globalCompositeOperation = "source-atop"; g.fillStyle = "#f3eee2"; risco(g, pt(0.09)); g.fill();
-      g.globalCompositeOperation = "destination-out"; risco(g, pt(0)); g.fill(); g.restore();
-      c.furos.marcar((px, py) => ((px - x) / rx) ** 2 + ((py - y) / ry) ** 2 < m);
-    }
-    this.assentar(); this.acordar();
   }
 
   private arrancar(l: Lingua, ate: number, nivel: number, vx: number, vy: number) {

@@ -37,5 +37,5 @@ export function cartaz(g: G, x: number, y: number, w: number, h: number, graus: 
   g.save(); g.translate(x + w / 2, y + h / 2); g.rotate((graus * Math.PI) / 180); g.translate(-w / 2, -h / 2);
   g.shadowColor = "#0009"; g.shadowBlur = 16; g.shadowOffsetY = 5; g.fillStyle = COR.papel; forma(0); g.fill(); g.shadowColor = "transparent"; g.clip();
   g.save(); forma(6); g.clip(); g.fillStyle = cor; g.fillRect(0, 0, w, h); dentro(g); g.restore();
-  amassar(g, tex, w, h, 0.5, s); g.restore();
+  amassar(g, tex, w, h, 0.3, s); g.restore();
 }
