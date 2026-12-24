@@ -3,7 +3,6 @@ export type Cena = {
   lim: Record<"fundo" | "frente", [number, number]>;
   escala: Record<string, number>;
   lampadas: [number, number, number][];
-  logo: [number, number, number][];
   tv: [number, number, number][];
 };
 export type Camera = { x: number; y: number; z: number; zoom: number };

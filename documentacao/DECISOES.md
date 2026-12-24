@@ -17,3 +17,9 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - Abertura de cerca de 4 segundos, só na primeira entrada; clique ou tecla pula. "Rever abertura" repete.
 - Vídeo por IA não foi usado: nenhum gasto feito.
 - Creative Director avaliou a composição: luz lateral reduzida, mesa trocada por madeira, fita mais escura na penumbra, sombra só nos cantos.
+
+## Sala nova (24/12/2026)
+- O usuário mandou a foto da Casa e Jardim: "assim é o estúdio do podpah". A cena de tijolo, letreiro e luminárias saiu inteira.
+- Agora é a sala da foto, em perspectiva: estante preta à esquerda, TV amarela e fitas no cimento ao fundo, mesa maciça comprida com quatro cadeiras, cortina preta à direita, teto preto com perfilados, dois refletores e câmeras penduradas.
+- A TV faz o papel do letreiro na abertura. O mascote do Podpah não foi copiado: a tela usa o logo oval.
+- Os bonecos da estante são criação própria; os objetos escaneados são do Poly Haven (CC0). A foto é só referência e não entra no site.

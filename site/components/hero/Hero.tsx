@@ -11,13 +11,13 @@ const CANAL = "https://www.youtube.com/@Podpah";
 const EPISODIO = { nome: "TOKIODK", numero: "#1122", duracao: "2h35", link: `${CANAL}/streams` };
 const MENU = [["Episódios", `${CANAL}/streams`], ["Programas", `${CANAL}/playlists`], ["Shorts", `${CANAL}/shorts`]];
 
-const ACESO: Luzes = { l1: 0.88, l2: 0.85, l3: 0.7, neon: 1, prat: 0.44, fill: 0.28, lant: 0.18 };
-const APAGADO: Luzes = { l1: 0, l2: 0, l3: 0, neon: 0, prat: 0, fill: 0.05, lant: 1.5 };
+const ACESO: Luzes = { l1: 0.88, l2: 0.85, l3: 0.7, neon: 1, prat: 0.7, fill: 0.28, lant: 0.18 };
+const APAGADO: Luzes = { l1: 0, l2: 0, l3: 0, neon: 1, prat: 0, fill: 0.05, lant: 1.5 };
 const LAMPADAS = ["l1", "l2", "l3"] as const;
-const LADO = ["esquerda", "do fundo", "direita"];
+const NOME = ["Refletor da esquerda", "Luzes do teto", "Refletor da direita"];
 const FIM = { z: 0.16, zoom: 0.94 };
 
-/** Lâmpada antiga: falha duas vezes e firma. */
+/** Refletor ligando: falha duas vezes e firma. */
 const acender = (luz: Luzes, chave: keyof Luzes, ate: number, em: number | string, tl: gsap.core.Timeline) =>
   tl.to(luz, { keyframes: [{ [chave]: ate * 0.7, duration: 0.05 }, { [chave]: ate * 0.08, duration: 0.07 }, { [chave]: ate * 0.9, duration: 0.06 }, { [chave]: ate * 0.35, duration: 0.06 }, { [chave]: ate * 1.25, duration: 0.1 }, { [chave]: ate, duration: 0.55 }], ease: "none" }, em);
 
@@ -26,15 +26,14 @@ export function Hero() {
   const raiz = useRef<HTMLElement>(null);
   const breve = useRef<HTMLParagraphElement>(null);
   const alvos = useRef<(HTMLButtonElement | null)[]>([]);
-  const letreiro = useRef<HTMLButtonElement>(null);
   const tv = useRef<HTMLAnchorElement>(null);
   const palco = useRef<Palco | null>(null);
   const rever = useRef<HTMLButtonElement>(null);
   const voltar = useRef(false);
   const abrir = useRef<() => void>(() => {});
   const [fase, setFase] = useState<"carregando" | "abrindo" | "pronto" | "foto">("carregando");
-  const [ligadas, setLigadas] = useState({ l1: true, l2: true, l3: true, neon: true });
-  const aceso = ligadas.l1 || ligadas.l2 || ligadas.l3 || ligadas.neon;
+  const [ligadas, setLigadas] = useState({ l1: true, l2: true, l3: true });
+  const aceso = ligadas.l1 || ligadas.l2 || ligadas.l3;
 
   useEffect(() => {
     const el = tela.current!, caixa = raiz.current!;
@@ -69,18 +68,18 @@ export function Hero() {
       const fora = (x: number, y: number) => x < 0 || y < 8 || x > w || y > h;
       p.cena.lampadas.forEach((q, i) => { const b = alvos.current[i]; if (!b) return; const [x, y] = em(q), r = Math.max(44, (0.42 / (q[2] - p!.cam.z) / (p!.cena.tan[1] * 2)) * h * (a > 1 ? 1 : 0.9)); b.style.cssText = `transform:translate(${x}px,${y}px);width:${r}px;height:${r}px;visibility:${fora(x, y) ? "hidden" : "visible"}`; });
       const cx = (b: HTMLElement | null, q: [number, number, number][]) => { if (!b) return; const [x0, y0] = em(q[0]), [x1, y1] = em(q[1]); b.style.cssText = `transform:translate(${x0}px,${y0}px);width:${x1 - x0}px;height:${y1 - y0}px;visibility:${fora((x0 + x1) / 2, (y0 + y1) / 2) ? "hidden" : "visible"}`; };
-      cx(letreiro.current, p.cena.logo); cx(tv.current, p.cena.tv);
-      if (breve.current) { const [x0] = em(p.cena.logo[0]), [x1, y1] = em(p.cena.logo[1]); breve.current.style.translate = `calc(${(x0 + x1) / 2}px - 50%) ${y1 + h * 0.03}px`; }
+      cx(tv.current, p.cena.tv);
+      if (breve.current) { const [x0] = em(p.cena.tv[0]), [x1, y1] = em(p.cena.tv[1]); breve.current.style.translate = `calc(${(x0 + x1) / 2}px - 50%) ${y1 + h * 0.03}px`; }
     };
 
-    const final = () => { if (!p) return; gsap.killTweensOf(p.luz); Object.assign(p.luz, ACESO); base.z = FIM.z; base.zoom = FIM.zoom; base.tremor = 0; p.fita = null; setLigadas({ l1: true, l2: true, l3: true, neon: true }); gsap.set(breve.current, { autoAlpha: 0 }); setFase("pronto"); };
+    const final = () => { if (!p) return; gsap.killTweensOf(p.luz); Object.assign(p.luz, ACESO); base.z = FIM.z; base.zoom = FIM.zoom; base.tremor = 0; p.fita = null; setLigadas({ l1: true, l2: true, l3: true }); gsap.set(breve.current, { autoAlpha: 0 }); setFase("pronto"); };
     const perdeu = (e: Event) => { e.preventDefault(); cancelAnimationFrame(quadro); tl?.kill(); setFase("foto"); };
 
     const abertura = () => {
       if (!p) return;
       tl?.kill(); gsap.killTweensOf(p.luz); setFase("abrindo");
-      setLigadas({ l1: true, l2: true, l3: true, neon: true });
-      Object.assign(p.luz, { ...APAGADO, fill: 0, lant: 0 }); base.z = -0.03; base.zoom = 0.92; base.tremor = 0; p.avanco = 0; p.tensao = 0; p.fita = new Fita(p.aspecto);
+      setLigadas({ l1: true, l2: true, l3: true });
+      Object.assign(p.luz, { ...APAGADO, neon: 0, fill: 0, lant: 0 }); base.z = -0.03; base.zoom = 0.92; base.tremor = 0; p.avanco = 0; p.tensao = 0; p.fita = new Fita(p.aspecto);
       const l = p.luz, q = p;
       tl = gsap.timeline({ onComplete: () => setFase("pronto") });
       tl.set(breve.current, { autoAlpha: 0 });
@@ -133,15 +132,15 @@ export function Hero() {
     const l = palco.current?.luz;
     setLigadas(novo);
     if (!l) return;
-    const algum = novo.l1 || novo.l2 || novo.l3 || novo.neon, tl = gsap.timeline(), calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const algum = novo.l1 || novo.l2 || novo.l3, tl = gsap.timeline(), calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let atraso = 0;
-    for (const k of [...LAMPADAS, "neon"] as const) if (novo[k] !== ligadas[k]) {
+    for (const k of LAMPADAS) if (novo[k] !== ligadas[k]) {
       gsap.killTweensOf(l, k);
       if (novo[k] && !calmo) acender(l, k, ACESO[k], atraso, tl); else tl.to(l, { [k]: novo[k] ? ACESO[k] : 0, duration: 0.22, ease: "power2.out" }, atraso);
       atraso += 0.13;
     }
     const f = algum ? ACESO : APAGADO, quantas = LAMPADAS.filter((k) => novo[k]).length;
-    // quanto menos lâmpada acesa, mais a lanterna trabalha
+    // quanto menos refletor aceso, mais a lanterna trabalha
     tl.to(l, { prat: quantas ? f.prat : 0, fill: algum ? ACESO.fill * (0.25 + quantas * 0.25) : APAGADO.fill, lant: algum ? ACESO.lant + (3 - quantas) * 0.3 : APAGADO.lant, duration: 0.5 }, 0.05);
   };
 
@@ -154,22 +153,21 @@ export function Hero() {
   return (
     <section ref={raiz} aria-label="Abertura" className="relative h-svh min-h-[340px] w-full overflow-hidden bg-[#08070b] select-none">
       <canvas ref={tela} aria-hidden="true" className={`absolute inset-0 size-full ${fase === "foto" ? "hidden" : ""}`} />
-      {fase === "foto" && <picture><source media="(max-aspect-ratio: 1/1)" srcSet="/cena/v/foto.webp" /><img className="foto" src="/cena/h/foto.webp" alt="Estúdio de podcast com parede de tijolos, letreiro amarelo do Podpah aceso, microfones na mesa e fitas zebradas" /></picture>}
+      {fase === "foto" && <picture><source media="(max-aspect-ratio: 1/1)" srcSet="/cena/v/foto.webp" /><img className="foto" src="/cena/h/foto.webp" alt="Estúdio de podcast com TV amarela do Podpah, fitas zebradas na parede, mesa comprida com microfones, estante de colecionáveis e cortina preta" /></picture>}
       <noscript>
         <style>{".espera{display:none!important}"}</style>
-        <picture><source media="(max-aspect-ratio: 1/1)" srcSet="/cena/v/foto.webp" /><img className="foto" src="/cena/h/foto.webp" alt="Estúdio de podcast com letreiro amarelo do Podpah" /></picture>
+        <picture><source media="(max-aspect-ratio: 1/1)" srcSet="/cena/v/foto.webp" /><img className="foto" src="/cena/h/foto.webp" alt="Estúdio de podcast com TV amarela do Podpah" /></picture>
         <a href={EPISODIO.link} className="botao-fita grito absolute inset-x-5 bottom-8 p-6 text-center text-2xl">Dar o play</a>
       </noscript>
 
       <p ref={breve} aria-hidden="true" className="breve invisible absolute left-0 top-0 whitespace-nowrap text-[clamp(1.5rem,3.4vw,3.6rem)] text-fita">EM BREVE...</p>
 
       {fase === "pronto" && <>
-        <button ref={letreiro} type="button" aria-pressed={ligadas.neon} aria-label="Letreiro Podpah" onClick={() => trocar({ ...ligadas, neon: !ligadas.neon })} className="absolute left-0 top-0 cursor-pointer rounded-[50%]" />
-        {LAMPADAS.map((k, i) => <button key={k} ref={(b) => { alvos.current[i] = b; }} type="button" aria-pressed={ligadas[k]} aria-label={`Lâmpada ${LADO[i]}`} onClick={() => trocar({ ...ligadas, [k]: !ligadas[k] })} className="alvo" />)}
-        <a ref={tv} href={EPISODIO.link} target="_blank" rel="noreferrer" aria-label={`Assistir ${EPISODIO.nome} no canal`} className="absolute left-0 top-0 max-md:hidden" />
+        {LAMPADAS.map((k, i) => <button key={k} ref={(b) => { alvos.current[i] = b; }} type="button" aria-pressed={ligadas[k]} aria-label={NOME[i]} onClick={() => trocar({ ...ligadas, [k]: !ligadas[k] })} className="alvo" />)}
+        <a ref={tv} href={EPISODIO.link} target="_blank" rel="noreferrer" aria-label={`Assistir ${EPISODIO.nome} no canal`} className="absolute left-0 top-0" />
       </>}
 
-      <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 h-[46%] bg-[linear-gradient(to_top,#08070bee,#08070b99_45%,transparent)] lg:h-[40%] lg:bg-[radial-gradient(75%_100%_at_0%_100%,#08070be6,transparent),radial-gradient(45%_90%_at_100%_100%,#08070bd9,transparent)] transition-opacity duration-1000 ${dentro ? "opacity-90" : "opacity-0"}`} />
+      <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(to_top,#08070bf2,#08070bb8_58%,transparent)] lg:h-[40%] lg:bg-[radial-gradient(75%_100%_at_0%_100%,#08070be6,transparent),radial-gradient(45%_90%_at_100%_100%,#08070bd9,transparent)] transition-opacity duration-1000 ${dentro ? "opacity-90" : "opacity-0"}`} />
 
       <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 h-36 bg-linear-to-b from-[#08070bd9] via-[#08070b80] to-transparent transition-opacity duration-1000 ${dentro ? "opacity-100" : "opacity-0"}`} />
       {fase === "carregando" && <p className="espera absolute inset-0 grid place-items-center text-lg font-bold text-fita">Abrindo o estúdio</p>}
@@ -179,7 +177,7 @@ export function Hero() {
           <nav aria-label="Principal"><ul className="flex gap-[min(5vw,1.25rem)] text-[min(3.9vw,15px)] font-bold md:gap-8 md:text-base">
             {MENU.map(([n, h]) => <li key={n}><a href={h} target="_blank" rel="noreferrer" className="pointer-events-auto block py-2 underline-offset-8 decoration-fita decoration-[3px] hover:underline">{n}</a></li>)}
           </ul></nav>
-          {fase !== "foto" && <button type="button" role="switch" aria-checked={aceso} onClick={() => trocar({ l1: !aceso, l2: !aceso, l3: !aceso, neon: !aceso })} className="pointer-events-auto flex shrink-0 cursor-pointer items-center gap-2 py-1.5 text-[min(3.9vw,15px)] md:gap-3 font-bold md:text-base">
+          {fase !== "foto" && <button type="button" role="switch" aria-checked={aceso} onClick={() => trocar({ l1: !aceso, l2: !aceso, l3: !aceso })} className="pointer-events-auto flex shrink-0 cursor-pointer items-center gap-2 py-1.5 text-[min(3.9vw,15px)] md:gap-3 font-bold md:text-base">
             <span>Luz</span>
             <span aria-hidden="true" className="relative block h-9 w-6 rounded-[4px] border border-black/60 bg-[#1b1a1f] shadow-[inset_0_1px_0_#ffffff26,0_2px_8px_#000a]"><span className={`absolute inset-x-[4px] h-[13px] rounded-[2px] transition-all duration-150 ${aceso ? "top-[4px] bg-fita shadow-[0_0_14px_#ffca22aa]" : "top-[17px] bg-[#56525c]"}`} /></span>
           </button>}

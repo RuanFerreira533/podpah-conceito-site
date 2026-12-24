@@ -26,14 +26,21 @@ def enche(x,p):  # estende a cor alem da borda do objeto, para o filtro nao mist
     for s in(40,12,4,1.5):
         b=bl(y,s);w=bl(p[...,None],s);v=b/np.maximum(w,1e-6);k=(w/.08).clip(0,1);o=v if o is None else o*(1-k)+v*k
     k=((p-.75)/.25).clip(0,1)[...,None];return o*(1-k)+x*k
+K=cam['lens'];sx=36/K/2 if lay=='h' else 36/K/2*cam['res'][0]/cam['res'][1];M=np.array(cam['mat'])
+def proj(p):
+    q=np.linalg.inv(M)@np.array([*p,1]);return [round(float(.5+q[0]/-q[2]/sx/2),4),round(float(.5-q[1]/-q[2]/(sx*H/W)/2),4),round(float(-q[2]),3)]
+lx,ly,lz,ra,rb=cam['tv'];TV=[proj((lx-ra,ly,lz+rb)),proj((lx+ra,ly,lz-rb))]
+tela=np.zeros((H,W,1),'f4');tela[round(TV[0][1]*H):round(TV[1][1]*H),round(TV[0][0]*W):round(TV[1][0]*W)]=1;tela=bl(tela,1.2)  # vidro da TV: reflete pouco e some no escuro
 A=L('FRENTE_ALPHA')[...,0].clip(0,1)
 G={};escala={}
 def cod(n,x,s,**k): escala[n]=round(float(s),4);x=x/s;m=x.max(2,keepdims=True);w=((m-2.2)/9).clip(0,1)*.75;x=x/np.maximum(1,m)*(1-w)+w;salva(n,x.clip(0,1)**(1/2.2),**k)
 for cam_ in('FUNDO','FRENTE'):
     p=cam_.lower();g={k:L(f'{cam_}_{k}')[...,:3] for k in('L1','L2','L3','NEON','PRAT','FILL')}
     g={k:v+brilho(v) for k,v in g.items()};G[p]=g
+    if p=='fundo':
+        for k in('L1','L2','L3','FILL','PRAT'): g[k]=g[k]*(1-.88*tela)
     lam=[g['L1'],g['L2'],g['L3']];C=sum(lam);lu=[x@np.array([.3,.6,.1],'f4') for x in lam];t=sum(lu)+1e-5
-    cod(p+'_lamp',C,2.2);pr=np.stack([x/t for x in lu],2);salva(p+'_prop',enche(pr,A*(t>2e-4)) if p=='frente' else pr,.5,85)
+    cod(p+'_lamp',C*np.array([.94,1,1.1],'f4'),2.2);pr=np.stack([x/t for x in lu],2);salva(p+'_prop',enche(pr,A*(t>2e-4)) if p=='frente' else pr,.5,85)
     cod(p+'_neon',g['NEON'],3.0 if p=='fundo' else .5);cod(p+'_prat',g['PRAT'],2.2 if p=='fundo' else .5);cod(p+'_fill',g['FILL'],.35,esc=.5)
 def prof(n,a=None):
     z=np.load(src/f'{n}_Z.npy')[...,0].astype('f4')
@@ -53,13 +60,10 @@ for n,z in(('fundo',zf),('frente',zp)):
     a,b=np.percentile(z,.2),np.percentile(z,99.8);lim[n]=[float(a),float(b)];d=((1/z.clip(a,b))-1/b)/(1/a-1/b);N=L(n.upper()+'_NORMAL')[...,:3]
     if n=='frente': N=N/np.maximum(A,.05)[...,None]
     N=enche(N,A) if n=='frente' else N;m=np.linalg.norm(N,axis=2,keepdims=True);N=np.where(m>.05,N/np.maximum(m,1e-4),[0,0,1])
-    salva(n+'_geo',np.dstack([N[...,0]*.5+.5,N[...,1]*.5+.5,d]),.5,88);al=L(n.upper()+'_ALBEDO')[...,:3];al=enche(al/np.maximum(A,.05)[...,None],A) if n=='frente' else al
+    salva(n+'_geo',np.dstack([N[...,0]*.5+.5,N[...,1]*.5+.5,d]),.5,88);al=L(n.upper()+'_ALBEDO')[...,:3];al=enche(al/np.maximum(A,.05)[...,None],A) if n=='frente' else al*(1-.97*tela)
     salva(n+'_alb',al.clip(0,1)**(1/2.2),.5,62)
 salva('frente_alfa',A,1,82)
 print('normal parede',L('FUNDO_NORMAL')[H//3,W//2,:3])
-K=cam['lens'];sx=36/K/2 if lay=='h' else 36/K/2*cam['res'][0]/cam['res'][1];M=np.array(cam['mat'])
-def proj(p):
-    q=np.linalg.inv(M)@np.array([*p,1]);return [round(float(.5+q[0]/-q[2]/sx/2),4),round(float(.5-q[1]/-q[2]/(sx*H/W)/2),4),round(float(-q[2]),3)]
-lx,ly,lz,ra,rb=cam['logo'];J={'w':cam['res'][0],'h':cam['res'][1],'tan':[sx,sx*cam['res'][1]/cam['res'][0]],'lim':lim,'escala':escala,'lampadas':[proj(p) for p in cam['lampadas']],'logo':[proj((lx-ra,ly,lz+rb)),proj((lx+ra,ly,lz-rb))],'tv':[proj((2.18,2.65,2.27)),proj((3.54,2.65,1.49))]}
+J={'w':cam['res'][0],'h':cam['res'][1],'tan':[sx,sx*cam['res'][1]/cam['res'][0]],'lim':lim,'escala':escala,'lampadas':[proj(p) for p in cam['lampadas']],'tv':TV}
 json.dump(J,open(OUT/'cena.json','w'));print(J)
 import os;T=sum(f.stat().st_size for f in OUT.glob('*.avif'));print({f.name:f.stat().st_size//1024 for f in OUT.glob('*.avif')},T//1024,'KB')

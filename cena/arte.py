@@ -28,7 +28,7 @@ for i in range(4): d.text((i*1024+440,H/2+2),'IGÃO & MITICO',font=f,fill=K,anch
 gasto(im).save(A/'fita3.png')
 # tela da TV: amarelo com o logo em preto
 L=json.load(open(R/'cena/logo.json'));T=Image.new('RGB',(1920,1080),(255,202,34));d=ImageDraw.Draw(T)
-for c in sorted(L,key=lambda c:-c['area']): d.polygon([(960+x*1300,540-y*1300) for x,y in c['pontos']],fill=(255,202,34) if c['furo'] else K)
+for c in sorted(L,key=lambda c:-c['area']): d.polygon([(960+x*1500,540-y*1500) for x,y in c['pontos']],fill=(255,202,34) if c['furo'] else K)
 T.save(A/'tela.png')
 # caixas de colecionavel
 C=[((214,38,32),(255,196,20)),((26,82,190),(240,240,235)),((40,140,80),(255,214,60)),((235,120,20),(30,28,40)),((120,50,150),(250,210,70)),((20,20,24),(230,40,40))]
@@ -58,3 +58,8 @@ im=Image.new('RGB',(840,1188),(238,233,222));d=ImageDraw.Draw(im);d.text((70,60)
 for i in range(17):
     y=230+i*50;d.rectangle((70,y,70+random.randint(330,690),y+(11 if i%5 else 20)),fill=(92,88,86) if i%5 else K)
 d.ellipse((560,690,800,800),outline=(200,40,30),width=7);im.save(A/'pauta.png')
+
+im=Image.new('RGB',(300,1200),(26,150,140));d=ImageDraw.Draw(im)
+for i in range(9):
+    x,y=random.randint(0,300),i*140+random.randint(0,60);r=random.randint(50,110);d.ellipse((x-r,y-r,x+r,y+r),fill=random.choice([(236,72,150),(250,196,40),(80,60,170),(20,24,30)]))
+t=Image.new('L',(1100,250),0);ImageDraw.Draw(t).text((550,125),'ZIKA',font=F(250,100,900,True),fill=255,anchor='mm');t=t.rotate(90,expand=True);im.paste(Image.new('RGB',t.size,(245,240,230)),(25,50),t);im.save(A/'skate3.png')
