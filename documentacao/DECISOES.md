@@ -141,3 +141,5 @@ Situação: **proposta, esperando aprovação**. Nada de site foi feito.
 - **Fotos:** saíram os convidados e entrou quem apresenta, recortado sem fundo sobre a cor do canal. Quem é quem vem dos créditos e do nome escrito na capa: `assets/canais/fontes.md`. Recorte em `gente.py`, montagem em `monta.py`.
 - **Rosto livre:** em pé, a foto ocupa só o que sobra acima do nome. O texto pega no máximo a barra da roupa, que já some em degradê.
 - **Botão e número na mesma linha** no celular, para dar mais altura à foto.
+
+- **25/12/2026, fotos do Instagram:** a pedido, sete canais trocaram a capa do YouTube por foto do perfil oficial de quem apresenta (até 4.000 px). Origem em `assets/canais/fontes.md`; recorte em `ig.py` e `retoque.py`.

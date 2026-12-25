@@ -1,16 +1,19 @@
-# De onde vem cada apresentador (24/12/2026)
+# De onde vem cada apresentador (25/12/2026)
 
 Quem apresenta vem dos créditos na descrição dos vídeos do canal. Quem é quem na foto vem do título ou do nome escrito na capa, nunca do rosto.
 
 | Canal | Quem | Foto |
 |---|---|---|
-| Podpah, Cortes, Podcast | Igão e Mítico | Podpah 1094, 812 e 1060 |
-| Quebrada F.C. | Jukanalha e Corpo de Pai | Podpah 511 e corte fGxORf-4Tpc |
+| Podpah, Podcast | Igão e Mítico | Podpah 1094 e 1060 |
+| Cortes | Mítico e Igão | instagram.com/p/DbTukSdmlol (@mitico), foto 6 |
+| Quebrada F.C. | Jukanalha e Corpo de Pai | instagram.com/p/DeDHRrZRC3L (@ligax1podpah, nome na arte) e p/DgiGp3roAO4 (@ocorpodepai), foto 4 |
 | Rango Brabo | Diogo Defante | Podpah Visita 117 |
-| Podpah Visita | Menina Veneno | Podpah 723 |
+| Podpah Visita | Menina Veneno | instagram.com/p/DZ-4819FU2L (@imeninaveneno) |
 | Batalha da Aldeia | Bob 13 e Alva | Podpah 753 |
-| Podpaquera | Livia Rafaelle | Podpaquera 13 |
+| Podpaquera | Livia Rafaelle | instagram.com/p/DgNv9kfIWR1 (@rafaellelivia), foto 13 |
 | Falha de Cobertura | Craque Daniel e Cerginho | Falha de Cobertura 303 |
-| Liga X1 | Ron Borges (narrador) e Corpo de Pai (repórter) | canal TVila Sports IxB-8SOD4wU e corte KjPIYqjGygw |
-| O Brabo da Cozinha | Diogo Defante e Thaizoca | Podpaquera 10 |
-| Bate ou Regaça | Julio Cocielo e Pedro Gui | Podpah 1084 |
+| Liga X1 | Corpo de Pai (repórter) | instagram.com/p/Dg0GhNnlirR (@ocorpodepai), evento Crew Fight. Ron Borges, narrador, ficou sem foto: perfil não identificado |
+| O Brabo da Cozinha | Thaizoca e Diogo Defante | instagram.com/p/DYneQveDmpP (@thaizoca) e capa de reel/DgNYLVghcW4 (@defante) |
+| Bate ou Regaça | Julio Cocielo e Pedro Gui | instagram.com/p/DfvPYgHETjh (@cocielo), foto 12, e p/DdHwfC-mhlm (@ipedrogui) |
+
+As fotos do Instagram são dos perfis oficiais, sem autorização pedida ainda: pedir antes de divulgar o site.
