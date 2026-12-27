@@ -157,18 +157,23 @@ html:not([data-visto]) .chega { visibility: hidden; }
 .mergulho { --lado: 4vw; }
 .canais { position: relative; height: var(--tela); overflow: hidden; background: #0b0a0e; }
 .pincel { font-family: var(--pincel), var(--font-sans); font-weight: 400; text-transform: uppercase; line-height: 0.86; rotate: -4deg; mask: url(/tv/pincel.webp) center / 100% 100%; }
-.tv { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.4svh; padding: var(--barra) 0 1.6svh; color: var(--texto); background: radial-gradient(90% 80% at 60% 35%, #fff0, var(--canto, #0006)), url(/tv/parede.webp) center / cover, var(--cor); background-blend-mode: normal, var(--mescla, multiply); transition: background-color 0.5s, color 0.3s; }
-.tv.claro { --mescla: soft-light; --canto: #fff0; }
-.tv-riscos { position: absolute; inset: var(--barra) 0 0; background: var(--tinta); opacity: 0.13; mask: var(--risco) 38% 6% / 26svh no-repeat, var(--risco) -3% 62% / 34svh no-repeat, var(--risco) 103% 104% / 44svh no-repeat; animation: risca 0.6s ease-out; }
+.tv { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 1.4svh; padding: var(--barra) 0 1.6svh; color: var(--texto); isolation: isolate; }
+/* a cor do canal novo entra de lado, com a beirada torta, por cima da cor do canal anterior. Só transform: não repinta a tela a cada quadro */
+.tv-fundo { position: absolute; z-index: -1; inset: 0; background: radial-gradient(90% 80% at 60% 35%, #fff0, var(--canto, #0006)), url(/tv/parede.webp) center / cover, var(--cor); background-blend-mode: normal, var(--mescla, multiply); }
+.tv-fundo.entra { inset-inline: -12vw; clip-path: polygon(8vw 0, 100% 0, calc(100% - 8vw) 100%, 0 100%); animation: entra-fundo 0.34s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes entra-fundo { from { transform: translateX(calc(var(--lado-de) * 100%)); } }
+.tv-fundo.claro { --mescla: soft-light; --canto: #fff0; }
+.tv-riscos { position: absolute; inset: var(--barra) 0 0; background: var(--tinta); opacity: 0.13; mask: var(--risco) 38% 6% / 26svh no-repeat, var(--risco) -3% 62% / 34svh no-repeat, var(--risco) 103% 104% / 44svh no-repeat; animation: risca 0.35s ease-out; }
 @keyframes risca { from { opacity: 0; transform: scale(1.12) rotate(2deg); } }
 /* quem apresenta, sem fundo, na frente do desenho do canal */
 .tv-cena { position: absolute; z-index: -1; top: 0; right: 0; width: 56%; height: 100%; background: radial-gradient(closest-side, color-mix(in srgb, var(--tinta) 45%, transparent), transparent); }
-.tv-cena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; opacity: 0; transition: opacity 0.45s; }
-.tv-cena img.vez { opacity: 1; animation: respira 9s ease-in-out infinite alternate; }
+.tv-cena img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; transform-origin: 50% 100%; opacity: 0; transition: opacity 0.1s; }
+.tv-cena img.vez { opacity: 1; animation: entra-gente 0.38s cubic-bezier(0.2, 1.3, 0.4, 1), respira 9s 0.38s ease-in-out infinite alternate; }
+@keyframes entra-gente { from { opacity: 0; transform: translateX(calc(var(--lado-de) * 22%)) scale(0.94); } 35% { opacity: 1; } }
 @keyframes respira { from { transform: scale(1); } to { transform: scale(1.06); } }
 .tv-destaque { position: relative; isolation: isolate; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.5svh; padding-inline: calc(var(--lado) + 1vw); }
-.tv-nome { white-space: nowrap; padding: 0.06em 0.12em 0.1em 0; color: var(--tinta); font-size: min(calc(56vw / var(--c)), 9vw, calc(var(--alto, 27svh) / (var(--n) + 0.35))); transform-origin: 0 50%; animation: chega-nome 0.4s cubic-bezier(0.2, 1.3, 0.4, 1); }
-@keyframes chega-nome { from { opacity: 0; transform: translateX(-24px); } }
+.tv-nome { white-space: nowrap; padding: 0.06em 0.12em 0.1em 0; color: var(--tinta); font-size: min(calc(56vw / var(--c)), 9vw, calc(var(--alto, 27svh) / (var(--n) + 0.35))); transform-origin: 0 50%; animation: chega-nome 0.3s cubic-bezier(0.2, 1.3, 0.4, 1); }
+@keyframes chega-nome { from { opacity: 0; transform: translateX(calc(var(--lado-de) * 60px)); } }
 .tv-nome span { display: block; }
 .tv-info { font-weight: 800; font-size: clamp(1rem, 1.3vw, 1.5rem); line-height: 1.2; }
 .coroa { position: absolute; left: 41%; top: 6%; width: 4.4vw; rotate: 8deg; fill: none; stroke: #f4efe4; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0.7; }
@@ -180,6 +185,7 @@ html:not([data-visto]) .chega { visibility: hidden; }
 .tv-fileira li { flex: none; }
 .cartao { position: relative; display: block; height: min(9.4vw, 16.5svh); aspect-ratio: 36 / 25; border-radius: 8px; overflow: hidden; outline: 1px solid #ffffff4d; transition: scale 0.25s cubic-bezier(0.2, 1.3, 0.4, 1), box-shadow 0.25s; }
 .cartao img { width: 100%; height: 100%; object-fit: cover; }
+.cartao:hover { scale: 1.04; outline: 3px solid #fff; }
 .cartao[aria-current="true"] { scale: 1.07; outline: 4px solid var(--tinta); box-shadow: 0 0 30px color-mix(in srgb, var(--tinta) 45%, transparent); }
 .cartao:focus-visible { outline: 5px solid #fff; }
 .tv-fileira button { position: absolute; z-index: 1; top: 0; bottom: 0; width: var(--lado); min-width: 44px; display: grid; place-items: center; cursor: pointer; }
@@ -236,8 +242,8 @@ html:not([data-visto]) .chega { visibility: hidden; }
   .preso[data-dentro="tv"] .canais { pointer-events: auto; }
   .preso .tv-canais li { opacity: clamp(0, (var(--p) - 0.4 - var(--i) * 0.035) * 14, 1); }
   .preso .tv-eps { opacity: clamp(0, (var(--p) - 0.6) * 8, 1); }
-  .ep { animation: chega-ep 0.4s calc(var(--i) * 45ms) cubic-bezier(0.2, 1.2, 0.4, 1) backwards; }
-  @keyframes chega-ep { from { opacity: 0; transform: translateX(60px); } }
+  .ep { animation: chega-ep 0.3s calc(var(--i) * 22ms) cubic-bezier(0.2, 1.2, 0.4, 1) backwards; }
+  @keyframes chega-ep { from { opacity: 0; transform: translateX(calc(var(--lado-de) * 60px)); } }
   .sai { opacity: clamp(0, 1 - var(--p) * 7, 1); }
   .preso:is([data-dentro="indo"], [data-dentro="tv"]) .sai * { pointer-events: none; }
 }

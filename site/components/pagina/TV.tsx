@@ -15,16 +15,24 @@ const data = (d: string) => `${+d.slice(8)} de ${MESES[+d.slice(5, 7) - 1]} de $
 
 /** A tela que passa dentro da TV do estúdio: o canal escolhido muda o destaque, a cor do ambiente e os últimos episódios. A rolagem que entra na TV está em Hero.tsx. */
 export function TV({ episodios }: { episodios: Episodio[][] }) {
-  const [sel, setSel] = useState(0);
-  const trilho = useRef<HTMLUListElement>(null), eps = useRef<HTMLUListElement>(null), mexeu = useRef(false), dedo = useRef(false), passando = useRef(0), atual = useRef(0);
+  const [{ sel, antes, lado }, setCanal] = useState({ sel: 0, antes: 0, lado: 1 });
+  const trilho = useRef<HTMLUListElement>(null), eps = useRef<HTMLUListElement>(null), mexeu = useRef(false), dedo = useRef(false), passando = useRef(0), trocou = useRef(0), atual = useRef(0);
   const c = CANAIS[sel], linhas = emDuas(c.titulo ?? c.nome);
 
   const escolher = (i: number, andar = true) => {
-    i = (i + CANAIS.length) % CANAIS.length; atual.current = i; setSel(i);
+    const de = atual.current, lado = i < de ? -1 : 1;
+    i = (i + CANAIS.length) % CANAIS.length;
+    if (i !== de) { atual.current = i; trocou.current = performance.now(); setCanal({ sel: i, antes: de, lado }); }
     const t = trilho.current!, li = t.children[i] as HTMLElement;
     if (andar) t.scrollTo({ left: li.offsetLeft - t.clientWidth / 2 + li.clientWidth / 2, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
   const andarEps = (d: number) => { mexeu.current = true; eps.current!.scrollBy({ left: d * eps.current!.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" }); };
+  // o mouse troca na hora; descendo rápido (a caminho dos episódios) só troca se parar. No máximo 4 trocas por segundo, para a tela não piscar
+  const passar = (i: number, descendo: boolean) => {
+    clearTimeout(passando.current); if (i === atual.current) return;
+    const falta = Math.max(descendo ? 60 : 0, 250 - (performance.now() - trocou.current));
+    if (falta > 0) passando.current = window.setTimeout(() => eu(i, false), falta); else eu(i, false);
+  };
   const eu = (i: number, andar?: boolean) => { mexeu.current = true; escolher(i, andar); };
 
   useEffect(() => {
@@ -62,7 +70,8 @@ export function TV({ episodios }: { episodios: Episodio[][] }) {
 
   return (
     <section aria-label="Canais" className="canais">
-      <div className={c.texto ? "tv claro" : "tv"} style={{ "--cor": c.cor, "--tinta": c.tinta, "--texto": c.texto ?? "#f4efe4", "--risco": `url(/tv/riscos/${c.arte}.svg)` } as CSSProperties}>
+      <div className="tv" style={{ "--cor": c.cor, "--tinta": c.tinta, "--texto": c.texto ?? "#f4efe4", "--risco": `url(/tv/riscos/${c.arte}.svg)`, "--lado-de": lado } as CSSProperties}>
+        {[CANAIS[antes], c].map((k, i) => <div key={i ? k.arte : "antes"} aria-hidden="true" className={`tv-fundo${k.texto ? " claro" : ""}${i ? " entra" : ""}`} style={{ "--cor": k.cor } as CSSProperties} />)}
         <div key={c.arte} aria-hidden="true" className="tv-riscos" />
         <div className="tv-destaque">
           <div aria-hidden="true" className="tv-cena">
@@ -82,7 +91,7 @@ export function TV({ episodios }: { episodios: Episodio[][] }) {
               <li key={k.arte} style={{ "--i": i } as CSSProperties}>
                 <a href={k.link} target="_blank" rel="noreferrer" aria-label={`${k.nome}, ${k.info}`} aria-current={i === sel} className="cartao"
                   onFocus={(e) => { if (e.currentTarget.matches(":focus-visible")) eu(i); }}
-                  onPointerMove={(e) => { /* o mouse precisa parar no cartão: só passar por cima, a caminho dos episódios, não troca */ if (e.pointerType === "mouse" && (e.movementX || e.movementY) && i !== sel) { clearTimeout(passando.current); passando.current = window.setTimeout(() => eu(i, false), 90); } }}
+                  onPointerMove={(e) => { if (e.pointerType === "mouse" && (e.movementX || e.movementY)) passar(i, Math.abs(e.movementY) > Math.max(3, Math.abs(e.movementX))); }}
                   onPointerLeave={() => clearTimeout(passando.current)}
                   onClick={(e) => { /* clicar escolhe; quem abre é o Assistir agora, o Enter ou o Ctrl */ if (!e.detail || e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); clearTimeout(passando.current); eu(i); }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
