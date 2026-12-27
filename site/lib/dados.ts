@@ -2,10 +2,10 @@
 export const CANAL = "https://www.youtube.com/@Podpah";
 export const video = (id: string) => `https://www.youtube.com/watch?v=${id}`;
 
-/** Os donos da casa. Fotos das capas oficiais 807, 797 e 1094; `cx` é onde fica o rosto e `k` iguala o tamanho das cabeças. */
+/** Os donos da casa. Fotos dos perfis deles (assets/canais/fontes.md); `cx` é onde fica o rosto e `k` iguala o tamanho das cabeças (assets/dupla/corta.py). */
 export const DUPLA = [
-  { nome: "Igão", n: 807, id: "FA8IU9OJHCo", fotos: [{ arq: "igao", w: 795, h: 713, cx: 0.548, k: 1 }, { arq: "igao-oculos", w: 625, h: 533, cx: 0.531, k: 1 }] },
-  { nome: "Mítico", n: 797, id: "d-mnf0xBHu0", fotos: [{ arq: "mitico", w: 762, h: 712, cx: 0.561, k: 1 }, { arq: "mitico-oculos", w: 567, h: 522, cx: 0.441, k: 0.9 }] },
+  { nome: "Igão", n: 807, id: "FA8IU9OJHCo", fotos: [{ arq: "igao-fone", w: 736, h: 597, cx: 0.465, k: 0.934 }, { arq: "igao-branco", w: 794, h: 760, cx: 0.386, k: 1.002 }] },
+  { nome: "Mítico", n: 797, id: "d-mnf0xBHu0", fotos: [{ arq: "mitico-premio", w: 913, h: 760, cx: 0.498, k: 0.922 }, { arq: "mitico-riso", w: 738, h: 590, cx: 0.476, k: 1.033 }] },
 ];
 /** Último episódio só com os dois. */
 export const ULTIMO = { id: "Nv-X16VbC6s", n: 1118 };

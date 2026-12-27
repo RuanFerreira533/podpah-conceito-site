@@ -104,6 +104,7 @@ html[data-suave] { scroll-behavior: smooth; }
   .nome-d { font-size: min(10.5vw, 5rem); }
   .mais { flex-direction: column; align-items: flex-start; gap: 10px; }
   .lado:not(.aberto) .mais { display: none; }
+  .num { padding: 2px 6px; margin-left: -6px; background: var(--fundo); }
 }
 
 /* entrada: a tela "Começaremos em breve" do Podpah (components/hero/Vinheta.tsx). --v é a altura da moldura */

@@ -1,10 +1,11 @@
-# De onde vem cada apresentador (25/12/2026)
+# De onde vem cada apresentador (27/12/2026)
 
 Quem apresenta vem dos créditos na descrição dos vídeos do canal. Quem é quem na foto vem do título ou do nome escrito na capa, nunca do rosto.
 
 | Canal | Quem | Foto |
 |---|---|---|
-| Podpah, Podcast | Igão e Mítico | Podpah 1094 e 1060 |
+| Podpah | Mítico e Igão | instagram.com/p/DbTukSdmlol (@mitico), foto 2 |
+| Podcast | Mítico e Igão | p/DbTukSdmlol (@mitico), foto 7, e p/DfH9k5QIKR8 (@igao) |
 | Cortes | Mítico e Igão | instagram.com/p/DbTukSdmlol (@mitico), foto 6 |
 | Quebrada F.C. | Jukanalha e Corpo de Pai | instagram.com/p/DeDHRrZRC3L (@ligax1podpah, nome na arte) e p/DgiGp3roAO4 (@ocorpodepai), foto 4 |
 | Rango Brabo | Diogo Defante | Podpah Visita 117 |
@@ -17,3 +18,9 @@ Quem apresenta vem dos créditos na descrição dos vídeos do canal. Quem é qu
 | Bate ou Regaça | Julio Cocielo e Pedro Gui | instagram.com/p/DfvPYgHETjh (@cocielo), foto 12, e p/DdHwfC-mhlm (@ipedrogui) |
 
 As fotos do Instagram são dos perfis oficiais, sem autorização pedida ainda: pedir antes de divulgar o site.
+
+## Abertura e seção da dupla
+
+- Igão (@igao): igao-fone, p/DfH9k5QIKR8, foto 1 (nome na arte); igao-branco, p/DexahwtIONx, foto 1; igao-camisa, p/DemZOtXIC0A, foto 5.
+- Mítico (@mitico): p/DbTukSdmlol, mitico-riso foto 7, mitico-premio foto 9, dupla-mesa foto 2.
+- As capas do YouTube saíram em 27/12/2026: o usuário achou ruins (pele estourada, cabelo cortado).
