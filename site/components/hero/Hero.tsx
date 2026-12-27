@@ -6,6 +6,7 @@ import { mergulho, projetar } from "@/lib/geometria";
 import { abrirMoldura, passar, Vinheta } from "./Vinheta";
 import { video } from "@/lib/dados";
 import { data, limpar as limparTitulo, type Episodio } from "@/lib/feed";
+import { contar, ouvir } from "@/lib/junto";
 import { baixar, Palco, type Luzes } from "@/lib/palco";
 
 const ACESO: Luzes = { l1: 0.88, l2: 0.85, l3: 0.7, neon: 1, prat: 0.7, fill: 0.28, lant: 0.18 };
@@ -159,6 +160,10 @@ export function Hero({ novo }: { novo: Episodio }) {
     tl.to(l, { prat: quantas ? ACESO.prat : 0, fill: algum ? ACESO.fill * (0.25 + quantas * 0.25) : 0.05, lant: algum ? ACESO.lant + (3 - quantas) * 0.3 : 1.5, duration: 0.5 }, 0.05);
   };
 
+  // no link /junto, rever a abertura no PC revê também no celular
+  const revistas = useRef(0);
+  useEffect(() => ouvir((e) => { if (e.a !== undefined) abrir.current(); }), []);
+
   // depois de rever a abertura, o teclado volta para onde estava
   useEffect(() => { if (fase === "pronto" && voltar.current) { voltar.current = false; rever.current?.focus({ preventScroll: true }); } }, [fase]);
 
@@ -197,7 +202,7 @@ export function Hero({ novo }: { novo: Episodio }) {
               <span className="novo-capa"><img src={`https://i.ytimg.com/vi/${novo.id}/mqdefault.jpg`} alt="" width={320} height={180} referrerPolicy="no-referrer" /><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" /><path d="M9.5 7v10l8-5Z" /></svg></span>
               <span className="novo-texto"><span className="grito">Saiu agora</span><span className="novo-nome">{titulo}</span><time dateTime={novo.dia}>{data(novo.dia)}</time></span>
             </a>
-            <p className="rodape text-[13px] leading-snug">Conceito da CODING, sem vínculo com o Podpah. {fase !== "foto" && <button ref={rever} type="button" onClick={() => { voltar.current = true; abrir.current(); }} className="pointer-events-auto cursor-pointer py-1 font-bold underline underline-offset-4 motion-reduce:hidden">Rever abertura</button>}</p>
+            <p className="rodape text-[13px] leading-snug">Conceito da CODING, sem vínculo com o Podpah. {fase !== "foto" && <button ref={rever} type="button" onClick={() => { voltar.current = true; contar({ a: ++revistas.current }); abrir.current(); }} className="pointer-events-auto cursor-pointer py-1 font-bold underline underline-offset-4 motion-reduce:hidden">Rever abertura</button>}</p>
           </div>
         </div>
       </div>

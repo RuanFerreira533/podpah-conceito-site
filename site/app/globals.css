@@ -317,3 +317,8 @@ html:has(.busca[open]) { overflow: hidden; }
 .busca .ep { width: auto; animation: none; } .busca .ep-nome { height: auto; }
 .busca-onde { display: block; margin-top: 3px; font-weight: 600; font-size: 0.85rem; line-height: 1.25; }
 .busca-mais { display: inline-block; margin-top: 4svh; padding: 0.8em 1.2em; background: var(--color-noite); color: var(--color-fita); font-weight: 800; overflow-wrap: anywhere; max-width: 100%; }
+
+/* recado do link /junto (components/pagina/Junto.tsx): some assim que as telas se ligam */
+.junto { position: fixed; z-index: 60; left: 50%; top: 16px; translate: -50% 0; padding: 0.7em 1.1em; background: var(--color-fita); color: var(--color-noite); font-weight: 800; font-size: 1rem; line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.junto:empty { display: none; }
+@media (min-width: 768px) { .junto { top: calc(var(--barra) + 16px); } }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { CANAIS, video } from "@/lib/dados";
+import { contar, ouvir } from "@/lib/junto";
 import { data, type Episodio } from "@/lib/feed";
 
 /** Quebra o nome em até duas linhas, o mais iguais possível. */
@@ -31,6 +32,10 @@ export function TV({ episodios }: { episodios: Episodio[][] }) {
     if (falta > 0) passando.current = window.setTimeout(() => eu(i, false), falta); else eu(i, false);
   };
   const eu = (i: number, andar?: boolean) => { mexeu.current = true; escolher(i, andar); };
+
+  // no link /junto, o canal do PC vale também no celular
+  useEffect(() => { contar({ c: sel }); }, [sel]);
+  useEffect(() => ouvir((e) => { if (e.c !== undefined && CANAIS[e.c]) eu(e.c); }), []);
 
   useEffect(() => {
     const t = trilho.current!, preso = t.closest<HTMLElement>(".preso")!, calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;

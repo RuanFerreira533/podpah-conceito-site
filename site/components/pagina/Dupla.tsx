@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { contar, ouvir } from "@/lib/junto";
 import { DUPLA, video } from "@/lib/dados";
 
 /** A tela dividida entre os dois. Mouse, toque ou Tab escolhe um lado; no lado aberto, o clique assiste. */
@@ -16,6 +17,10 @@ export function Dupla() {
     const vez = setInterval(() => { if (visivel && !raiz.current!.matches(":hover, :focus-within") && Date.now() - mexeu.current > 8000) setLado((l) => (l === 0 ? 1 : 0)); }, 2600);
     return () => { vista.disconnect(); clearInterval(vez); };
   }, []);
+
+  // no link /junto, o lado aberto no PC vale também no celular, que para de revezar sozinho
+  useEffect(() => { contar({ d: lado }); }, [lado]);
+  useEffect(() => ouvir((e) => { mexeu.current = Infinity; if (e.d !== undefined) setLado(e.d); }), []);
 
   return (
     <section ref={raiz} id="dupla" aria-label="Igão e Mítico" className="dupla" data-lado={lado} onPointerLeave={(e) => { if (e.pointerType === "mouse") setLado(-1); }}>
