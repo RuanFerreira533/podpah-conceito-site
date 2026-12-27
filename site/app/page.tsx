@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero/Hero";
 import { Dupla } from "@/components/pagina/Dupla";
 import { Menu } from "@/components/pagina/Menu";
+import { Redes } from "@/components/pagina/Redes";
 import { TV } from "@/components/pagina/TV";
 import { episodios } from "@/lib/episodios";
 
@@ -19,6 +20,7 @@ export default async function Pagina() {
         <span id="canais" />
       </div>
       <Dupla />
+      <Redes />
     </main>
   );
 }

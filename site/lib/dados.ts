@@ -26,3 +26,16 @@ export const CANAIS: { nome: string; titulo?: string; info: string; arte: string
   { nome: "O Brabo da Cozinha", info: "6 vídeos", arte: "cozinha", link: lista("PLaE_mZALZ0V1AEuk17xiXnpJHKfCdGfNA"), feed: "PLaE_mZALZ0V1AEuk17xiXnpJHKfCdGfNA", cor: "#5c230c", tinta: "#ffb03a" },
   { nome: "Bate ou Regaça", info: "6 vídeos", arte: "regaca", link: lista("PLYl-q6mJr8NE"), feed: "PLYl-q6mJr8NE", cor: "#b8340a", tinta: "#f4efe4" },
 ];
+
+/** Os mesmos links do Linktree deles, conferidos em 27/12/2026. O comercial é um formulário que só existe lá. */
+export const COMERCIAL = "https://linktr.ee/podpahpodcast";
+export const REDES: { nome: string; diz: string; link: string; arte: string; cor: string; tinta?: string; forma?: "redondo" | "largo" }[] = [
+  { nome: "YouTube", diz: "Podpah no YouTube", link: "https://www.youtube.com/Podpah/?sub_confirmation=1", arte: "youtube", cor: "#e60012", forma: "largo" },
+  { nome: "Instagram", diz: "Podpah no Instagram", link: "https://instagram.com/podpah", arte: "instagram", cor: "linear-gradient(40deg, #e8590c, #d6246e 45%, #6a2bd9)" },
+  { nome: "WhatsApp", diz: "Canal do Podpah no WhatsApp", link: "https://whatsapp.com/channel/0029Vb6A0QBEVccCcPGGts16", arte: "whatsapp", cor: "#25d366", tinta: "#08070b", forma: "redondo" },
+  { nome: "TikTok", diz: "Podpah no TikTok", link: "https://www.tiktok.com/@podpah", arte: "tiktok", cor: "#08070b" },
+  { nome: "Spotify", diz: "Podpah no Spotify", link: "https://open.spotify.com/show/1GLSDdk9CDEwziGNIlnb8a", arte: "spotify", cor: "#1ed760", tinta: "#08070b", forma: "redondo" },
+  { nome: "Cortes", diz: "Cortes Podpah no YouTube", link: "https://www.youtube.com/CortesPodpahOFICIAL/?sub_confirmation=1", arte: "cortes", cor: "url(/redes/cortes.webp) center / cover" },
+  { nome: "Facebook", diz: "Podpah no Facebook", link: "https://www.facebook.com/oficialpodpah", arte: "facebook", cor: "#0866ff", forma: "redondo" },
+  { nome: "LinkedIn", diz: "Podpah no LinkedIn", link: "https://www.linkedin.com/company/podpah", arte: "linkedin", cor: "#0a66c2" },
+];

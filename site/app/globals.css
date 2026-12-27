@@ -248,3 +248,34 @@ html:not([data-visto]) .chega { visibility: hidden; }
   .preso:is([data-dentro="indo"], [data-dentro="tv"]) .sai * { pointer-events: none; }
 }
 
+
+/* o muro de adesivos com as redes (components/pagina/Redes.tsx). --a é o tamanho do adesivo */
+.redes { --a: min(15.5vw, 33svh); position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3vw; min-height: calc(100svh - var(--barra)); padding: 5svh 4vw; overflow: hidden; color: var(--color-noite); background: url(/tv/parede.webp) center / cover, var(--color-fita); background-blend-mode: soft-light; }
+.redes-titulo { font-family: var(--pincel), var(--font-sans); font-weight: 400; text-transform: uppercase; font-size: min(10vw, 25svh); line-height: 0.84; rotate: -5deg; white-space: nowrap; }
+.redes-titulo span { display: block; }
+.redes-comercial { display: inline-block; margin-top: 5svh; padding: 0.7em 1.2em; background: var(--color-noite); color: var(--color-fita); font-weight: 800; font-size: clamp(1rem, 1.3vw, 1.4rem); line-height: 1; transition: scale 0.2s; }
+.redes-comercial:hover { scale: 1.05; }
+.adesivos { display: grid; grid-template-columns: repeat(4, var(--a)); gap: 4svh 0; place-items: center; }
+.adesivos li { rotate: -7deg; } .adesivos li:nth-child(2) { rotate: 5deg; translate: 0 5%; } .adesivos li:nth-child(3) { rotate: -4deg; translate: 0 -6%; } .adesivos li:nth-child(4) { rotate: 8deg; }
+.adesivos li:nth-child(5) { rotate: 9deg; } .adesivos li:nth-child(6) { rotate: -6deg; translate: 0 5%; } .adesivos li:nth-child(7) { rotate: 6deg; translate: 0 -4%; } .adesivos li:nth-child(8) { rotate: -5deg; translate: 0 4%; }
+.adesivo { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6%; width: calc(var(--a) * 0.94); aspect-ratio: 1; border-radius: 16%; box-shadow: 0 0 0 calc(var(--a) * 0.035) #fff, 0 calc(var(--a) * 0.05) calc(var(--a) * 0.07) calc(var(--a) * 0.03) #0006; transition: transform 0.3s cubic-bezier(0.2, 1.8, 0.4, 1); }
+.adesivo.redondo { border-radius: 50%; }
+.adesivo.largo { width: calc(var(--a) * 1.04); aspect-ratio: 1.2; }
+.adesivo-icone { width: 46%; aspect-ratio: 1; background: currentColor; }
+.adesivo-nome { font-weight: 900; font-stretch: 112%; font-size: calc(var(--a) * 0.125); line-height: 1; letter-spacing: -0.02em; }
+.cortes .adesivo-nome { position: absolute; bottom: 7%; padding: 0.22em 0.5em 0.28em; background: #08070b; }
+.adesivo:hover, .adesivo:focus-visible { transform: scale(1.12) rotate(6deg); }
+.adesivos li:has(:hover, :focus-visible) { z-index: 1; }
+.adesivo:active { transform: scale(1.02); }
+.adesivo:focus-visible { outline: 5px solid var(--color-noite); outline-offset: calc(var(--a) * 0.05); }
+[data-cola="espera"] li { opacity: 0; }
+[data-cola="vai"] li { animation: cola 0.3s calc(var(--i) * 85ms) cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+@keyframes cola { from { opacity: 0; transform: scale(1.9) rotate(14deg); } 40% { opacity: 1; } }
+@media (max-width: 767px), (orientation: portrait) {
+  .redes { --a: min(41vw, 21svh); grid-template-columns: 1fr; justify-items: center; gap: 4svh; padding: 6svh 4vw 5svh; }
+  .redes-lado { display: contents; }
+  .redes-titulo { order: -1; font-size: min(14.2vw, 11svh); text-align: center; }
+  .redes-titulo span:not(:first-child) { display: inline; }
+  .redes-comercial { order: 1; margin: 0; }
+  .adesivos { grid-template-columns: repeat(2, calc(var(--a) * 1.1)); gap: 3svh 0; }
+}
