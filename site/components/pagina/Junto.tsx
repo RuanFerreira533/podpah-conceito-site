@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import type { DataConnection, Peer } from "peerjs";
 import { paraParte, paraY, type Estado } from "@/lib/junto";
 
-// shortcut: uma sala só, com nome fixo; se um dia mais de uma pessoa usar ao mesmo tempo, pôr um código no link
-const SALA = "podpah-conceito-coding-junto";
+// uma sala só, com nome fixo; /junto?outra abre uma sala separada
+const sala = () => "podpah-conceito-coding-junto" + location.search.replace(/\W/g, "");
 type Recado = Required<Estado> & { r: number };
 
 const marcos = () => {
@@ -25,7 +25,7 @@ export function Junto() {
     const refazer = (ms: number) => { clearTimeout(volta); volta = window.setTimeout(() => { if (vivo) { peer?.destroy(); ligar(); } }, ms); };
 
     // PC: manda onde está a cada quadro que mudar e, parado, uma vez por segundo
-    const telas = new Set<DataConnection>(), estado: Recado = { r: 0, c: 0, d: -1, a: 0 };
+    const telas = new Set<DataConnection>(), estado: Recado = { r: 0, c: 0, d: -1, s: -1, a: 0 };
     const meu = (e: Event) => { Object.assign(estado, (e as CustomEvent<Estado>).detail); };
     let ultimo = "", mandou = 0;
     const mandar = (t: number) => {
@@ -49,11 +49,12 @@ export function Junto() {
     };
     const chegou = (d: unknown) => {
       const e = d as Recado;
-      if (![e?.r, e?.c, e?.d, e?.a].every(Number.isFinite)) return;
+      if (![e?.r, e?.c, e?.d, e?.s, e?.a].every(Number.isFinite)) return;
       alvo = e.r; ouviu = performance.now(); situacao(true);
       const muda: Estado = {};
       if (e.c !== ultimoDele?.c) muda.c = e.c;
       if (e.d !== ultimoDele?.d) muda.d = e.d;
+      if (e.s !== ultimoDele?.s) muda.s = e.s;
       if (ultimoDele && e.a !== ultimoDele.a) muda.a = e.a;
       ultimoDele = e;
       if (Object.keys(muda).length) dispatchEvent(new CustomEvent<Estado>("dele", { detail: muda }));
@@ -62,11 +63,11 @@ export function Junto() {
     const ligar = async () => {
       const { Peer } = await import("peerjs");
       if (!vivo) return;
-      const p = (peer = comanda ? new Peer(SALA) : new Peer());
+      const p = (peer = comanda ? new Peer(sala()) : new Peer());
       p.on("open", () => {
         if (comanda) return falar("Abra este mesmo link no celular");
         falar("Procurando o PC");
-        conexao = p.connect(SALA, { serialization: "json" });
+        conexao = p.connect(sala(), { serialization: "json" });
         conexao.on("data", chegou);
         conexao.on("close", () => { situacao(false); refazer(1000); });
         refazer(9000); conexao.on("open", () => clearTimeout(volta));

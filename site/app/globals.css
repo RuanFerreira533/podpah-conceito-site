@@ -264,8 +264,8 @@ html:not([data-visto]) .chega { visibility: hidden; }
 .adesivo-icone { width: 46%; aspect-ratio: 1; background: currentColor; }
 .adesivo-nome { font-weight: 900; font-stretch: 112%; font-size: calc(var(--a) * 0.125); line-height: 1; letter-spacing: -0.02em; }
 .cortes .adesivo-nome { position: absolute; bottom: 7%; padding: 0.22em 0.5em 0.28em; background: #08070b; }
-.adesivo:hover, .adesivo:focus-visible { transform: scale(1.12) rotate(6deg); }
-.adesivos li:has(:hover, :focus-visible) { z-index: 1; }
+.adesivo:hover, .adesivo.vez, .adesivo:focus-visible { transform: scale(1.12) rotate(6deg); }
+.adesivos li:has(:hover, .vez, :focus-visible) { z-index: 1; }
 .adesivo:active { transform: scale(1.02); }
 .adesivo:focus-visible { outline: 5px solid var(--color-noite); outline-offset: calc(var(--a) * 0.05); }
 [data-cola="espera"] li { opacity: 0; }
