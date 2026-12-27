@@ -6,7 +6,7 @@ import { paraParte, paraY, type Estado } from "@/lib/junto";
 
 // uma sala só, com nome fixo; /junto?outra abre uma sala separada
 const sala = () => "podpah-conceito-coding-junto" + location.search.replace(/\W/g, "");
-type Recado = Required<Estado> & { r: number };
+type Recado = Required<Estado> & { r: number; b: number };
 
 const marcos = () => {
   const cova = document.querySelector<HTMLElement>(".mergulho")!, preso = cova.querySelector<HTMLElement>(".preso")!, dupla = document.getElementById("dupla")!;
@@ -25,38 +25,42 @@ export function Junto() {
     const refazer = (ms: number) => { clearTimeout(volta); volta = window.setTimeout(() => { if (vivo) { peer?.destroy(); ligar(); } }, ms); };
 
     // PC: manda onde está a cada quadro que mudar e, parado, uma vez por segundo
-    const telas = new Set<DataConnection>(), estado: Recado = { r: 0, c: 0, d: -1, s: -1, a: 0 };
+    const telas = new Set<DataConnection>(), estado: Recado = { r: 0, c: 0, d: -1, s: -1, a: 0, q: null, b: 0 };
     const meu = (e: Event) => { Object.assign(estado, (e as CustomEvent<Estado>).detail); };
     let ultimo = "", mandou = 0;
     const mandar = (t: number) => {
       quadro = requestAnimationFrame(mandar);
       estado.r = +paraParte(scrollY, marcos()).toFixed(4);
+      const busca = document.querySelector(".busca[open]"); estado.b = busca ? +(busca.scrollTop / Math.max(1, busca.scrollHeight - busca.clientHeight)).toFixed(4) : 0;
       const agora = JSON.stringify(estado);
       if (agora === ultimo && t - mandou < 1000) return;
       ultimo = agora; mandou = t; telas.forEach((s) => { if (s.open) s.send({ ...estado }); });
     };
 
     // celular: segue o ponto recebido, amaciando entre um recado e outro
-    let alvo = -1, antes = 0, ouviu = 0, y = 0, ultimoDele: Recado | null = null, conexao: DataConnection | null = null;
+    let alvo = -1, antes = 0, ouviu = 0, y = 0, yb = 0, ultimoDele: Recado | null = null, conexao: DataConnection | null = null;
     const seguir = (t: number) => {
       quadro = requestAnimationFrame(seguir);
       const dt = Math.min(0.05, (t - antes) / 1000); antes = t;
       if (ligado && t - ouviu > 4000) { situacao(false); refazer(0); }
       if (alvo < 0) return;
+      const busca = document.querySelector(".busca[open]");
+      if (busca) { yb += (ultimoDele!.b * (busca.scrollHeight - busca.clientHeight) - yb) * (1 - Math.exp(-dt * 18)); busca.scrollTop = yb; } else yb = 0;
       const fim = paraY(alvo, marcos()); if (Math.abs(y - scrollY) > 2) y = scrollY;
       y += (fim - y) * (1 - Math.exp(-dt * 18)); if (Math.abs(fim - y) < 0.5) y = fim;
       if (Math.abs(y - scrollY) >= 0.5) scrollTo({ top: y, behavior: "instant" });
     };
     const chegou = (d: unknown) => {
       const e = d as Recado;
-      if (![e?.r, e?.c, e?.d, e?.s, e?.a].every(Number.isFinite)) return;
-      alvo = e.r; ouviu = performance.now(); situacao(true);
+      if (![e?.r, e?.c, e?.d, e?.s, e?.a, e?.b].every(Number.isFinite) || (e.q !== null && typeof e.q !== "string")) return;
+      alvo = e.r; ouviu = performance.now();
       const muda: Estado = {};
       if (e.c !== ultimoDele?.c) muda.c = e.c;
       if (e.d !== ultimoDele?.d) muda.d = e.d;
       if (e.s !== ultimoDele?.s) muda.s = e.s;
+      if (e.q !== ultimoDele?.q) muda.q = e.q;
       if (ultimoDele && e.a !== ultimoDele.a) muda.a = e.a;
-      ultimoDele = e;
+      ultimoDele = e; situacao(true);
       if (Object.keys(muda).length) dispatchEvent(new CustomEvent<Estado>("dele", { detail: muda }));
     };
 
