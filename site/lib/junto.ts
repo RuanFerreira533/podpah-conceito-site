@@ -8,8 +8,8 @@ export const paraY = (parte: number, marcos: number[]) => {
   return marcos[i] + (marcos[i + 1] - marcos[i]) * Math.min(1, Math.max(0, parte - i));
 };
 
-/** O que as partes contam (`meu`) e o que chega da outra tela (`dele`): c é o canal da TV, d o lado da dupla, s o adesivo sob o mouse, a quantas vezes a abertura foi revista, q o que está escrito na busca (null fechada). Quem liga as telas é components/pagina/Junto.tsx. */
-export type Estado = { c?: number; d?: number; s?: number; a?: number; q?: string | null };
+/** O que as partes contam (`meu`) e o que chega da outra tela (`dele`): c é o canal da TV, d o lado da dupla, s o adesivo sob o mouse, a quantas vezes a abertura foi revista, q o que está escrito na busca (null fechada), l os refletores acesos (1, 2 e 4 somados), x e y o mouse no estúdio (-1 a 1). Quem liga as telas é components/pagina/Junto.tsx. */
+export type Estado = { c?: number; d?: number; s?: number; a?: number; q?: string | null; l?: number; x?: number; y?: number };
 export const contar = (e: Estado) => { dispatchEvent(new CustomEvent<Estado>("meu", { detail: e })); };
 export const ouvir = (faz: (e: Estado) => void) => {
   const f = (e: Event) => faz((e as CustomEvent<Estado>).detail);

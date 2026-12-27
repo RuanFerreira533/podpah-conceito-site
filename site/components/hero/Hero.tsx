@@ -41,13 +41,15 @@ export function Hero({ novo }: { novo: Episodio }) {
   useEffect(() => {
     const el = tela.current!, caixa = raiz.current!, cova = caixa.closest<HTMLElement>(".mergulho")!, preso = cova.querySelector<HTMLElement>(".preso")!, canais = cova.querySelector<HTMLElement>(".canais")!;
     const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fino = matchMedia("(pointer: fine)").matches;
+    let fino = matchMedia("(pointer: fine)").matches;
     let vivo = true, quadro = 0, antes = 0, tl: gsap.core.Timeline | null = null, visivel = true, lentos = 0, contados = 0, vez = 0, desce = -1;
     let lay: "h" | "v" = innerWidth / innerHeight > 1 ? "h" : "v";
     const mouse = { x: 0, y: 0, em: -9 }, base = { z: FIM.z, zoom: FIM.zoom };
     let p: Palco | null = null;
 
-    const mover = (e: PointerEvent) => { mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = (e.clientY / innerHeight) * 2 - 1; mouse.em = performance.now() / 1000; };
+    const mover = (e: PointerEvent) => { mouse.x = (e.clientX / innerWidth) * 2 - 1; mouse.y = (e.clientY / innerHeight) * 2 - 1; mouse.em = performance.now() / 1000; if (e.pointerType === "mouse") contar({ x: +mouse.x.toFixed(3), y: +mouse.y.toFixed(3) }); };
+    // no link /junto, a lanterna do celular segue o mouse do PC
+    const surdo = ouvir((e) => { if (e.x === undefined && e.y === undefined) return; mouse.x = e.x ?? mouse.x; mouse.y = e.y ?? mouse.y; mouse.em = performance.now() / 1000; fino = true; });
 
     const laco = (ms: number) => {
       quadro = requestAnimationFrame(laco);
@@ -139,7 +141,7 @@ export function Hero({ novo }: { novo: Episodio }) {
     if (calmo) visto(); else if (!doc.dataset.visto) abertura();
 
     return () => {
-      vivo = false; limpar(); cancelAnimationFrame(quadro); vista.disconnect(); preso.removeEventListener("focusin", focar); el.removeEventListener("webglcontextlost", perdeu); p?.destruir(); palco.current = null;
+      vivo = false; limpar(); surdo(); cancelAnimationFrame(quadro); vista.disconnect(); preso.removeEventListener("focusin", focar); el.removeEventListener("webglcontextlost", perdeu); p?.destruir(); palco.current = null;
       removeEventListener("pointermove", mover); removeEventListener("pointerdown", mover); removeEventListener("resize", girar);
     };
   }, []);
@@ -159,6 +161,15 @@ export function Hero({ novo }: { novo: Episodio }) {
     // quanto menos refletor aceso, mais a lanterna trabalha
     tl.to(l, { prat: quantas ? ACESO.prat : 0, fill: algum ? ACESO.fill * (0.25 + quantas * 0.25) : 0.05, lant: algum ? ACESO.lant + (3 - quantas) * 0.3 : 1.5, duration: 0.5 }, 0.05);
   };
+
+  // no link /junto, os refletores do PC valem também no celular; se a cena dele ainda não abriu, espera ela abrir
+  const pedida = useRef<number | null>(null), aplicar = useRef(() => {});
+  useEffect(() => { contar({ l: LAMPADAS.reduce((n, k, i) => n + (ligadas[k] ? 1 << i : 0), 0) }); }, [ligadas]);
+  useEffect(() => {
+    aplicar.current = () => { const l = pedida.current; if (l === null || fase !== "pronto") return; pedida.current = null; trocar({ l1: !!(l & 1), l2: !!(l & 2), l3: !!(l & 4) }); };
+    aplicar.current();
+  });
+  useEffect(() => ouvir((e) => { if (e.l !== undefined) { pedida.current = e.l; aplicar.current(); } }), []);
 
   // no link /junto, rever a abertura no PC revê também no celular
   const revistas = useRef(0);

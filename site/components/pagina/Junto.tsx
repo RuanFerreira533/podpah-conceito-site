@@ -25,7 +25,7 @@ export function Junto() {
     const refazer = (ms: number) => { clearTimeout(volta); volta = window.setTimeout(() => { if (vivo) { peer?.destroy(); ligar(); } }, ms); };
 
     // PC: manda onde está a cada quadro que mudar e, parado, uma vez por segundo
-    const telas = new Set<DataConnection>(), estado: Recado = { r: 0, c: 0, d: -1, s: -1, a: 0, q: null, b: 0 };
+    const telas = new Set<DataConnection>(), estado: Recado = { r: 0, c: 0, d: -1, s: -1, a: 0, q: null, l: 7, x: 0, y: 0, b: 0 };
     const meu = (e: Event) => { Object.assign(estado, (e as CustomEvent<Estado>).detail); };
     let ultimo = "", mandou = 0;
     const mandar = (t: number) => {
@@ -52,13 +52,10 @@ export function Junto() {
     };
     const chegou = (d: unknown) => {
       const e = d as Recado;
-      if (![e?.r, e?.c, e?.d, e?.s, e?.a, e?.b].every(Number.isFinite) || (e.q !== null && typeof e.q !== "string")) return;
+      if (![e?.r, e?.c, e?.d, e?.s, e?.a, e?.b, e?.l, e?.x, e?.y].every(Number.isFinite) || (e.q !== null && typeof e.q !== "string")) return;
       alvo = e.r; ouviu = performance.now();
       const muda: Estado = {};
-      if (e.c !== ultimoDele?.c) muda.c = e.c;
-      if (e.d !== ultimoDele?.d) muda.d = e.d;
-      if (e.s !== ultimoDele?.s) muda.s = e.s;
-      if (e.q !== ultimoDele?.q) muda.q = e.q;
+      for (const k of ["c", "d", "s", "q", "l", "x", "y"] as const) if (e[k] !== ultimoDele?.[k]) Object.assign(muda, { [k]: e[k] });
       if (ultimoDele && e.a !== ultimoDele.a) muda.a = e.a;
       ultimoDele = e; situacao(true);
       if (Object.keys(muda).length) dispatchEvent(new CustomEvent<Estado>("dele", { detail: muda }));
