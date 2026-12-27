@@ -2,16 +2,13 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { CANAIS, video } from "@/lib/dados";
-import type { Episodio } from "@/lib/feed";
+import { data, type Episodio } from "@/lib/feed";
 
 /** Quebra o nome em até duas linhas, o mais iguais possível. */
 const emDuas = (nome: string) => {
   const p = nome.split(" "), cortes = p.slice(1).map((_, i) => [p.slice(0, i + 1).join(" "), p.slice(i + 1).join(" ")]), maior = (l: string[]) => Math.max(...l.map((x) => x.length));
   return cortes.length ? cortes.reduce((a, b) => (maior(b) < maior(a) ? b : a)) : [nome];
 };
-
-const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
-const data = (d: string) => `${+d.slice(8)} de ${MESES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`;
 
 /** A tela que passa dentro da TV do estúdio: o canal escolhido muda o destaque, a cor do ambiente e os últimos episódios. A rolagem que entra na TV está em Hero.tsx. */
 export function TV({ episodios }: { episodios: Episodio[][] }) {
@@ -41,7 +38,7 @@ export function TV({ episodios }: { episodios: Episodio[][] }) {
     // setas do teclado funcionam como controle remoto quando a TV está na tela
     const tecla = (e: KeyboardEvent) => {
       const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
-      if (!d || e.altKey || e.ctrlKey || e.metaKey || !naTela()) return;
+      if (!d || e.altKey || e.ctrlKey || e.metaKey || document.querySelector("dialog[open]") || !naTela()) return;
       e.preventDefault(); mexeu.current = true;
       const li = document.activeElement?.closest(".tv-eps li");
       if (li) return ((d > 0 ? li.nextElementSibling : li.previousElementSibling)?.firstElementChild as HTMLElement | null)?.focus();

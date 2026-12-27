@@ -9,13 +9,14 @@ import { episodios } from "@/lib/episodios";
 export const revalidate = 3600;
 
 export default async function Pagina() {
+  const eps = await episodios();
   return (
     <main>
-      <Menu />
+      <Menu episodios={eps} />
       <div id="estudio" className="mergulho">
         <div className="preso">
-          <Hero />
-          <TV episodios={await episodios()} />
+          <Hero novo={eps[0][0]} />
+          <TV episodios={eps} />
         </div>
         <span id="canais" />
       </div>

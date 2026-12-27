@@ -1,6 +1,9 @@
 /** Últimos vídeos de uma playlist, pelo feed público do YouTube (sem chave). Vem do mais novo para o mais antigo. */
 export type Episodio = { id: string; titulo: string; n?: string; dia: string };
 
+const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+export const data = (d: string) => `${+d.slice(8)} de ${MESES[+d.slice(5, 7) - 1]} de ${d.slice(0, 4)}`;
+
 const NOMES = "podpah visita|rango brabo|podpaquera|o brabo da cozinha|bate ou regaça|quebrada f\\.?c\\.?|falha de cobertura|batalha da aldeia|liga x1 podpah|podpah";
 const FIM = new RegExp(`\\s*[-–]\\s*(?:${NOMES})\\s*(?:#\\s*(\\d+))?\\s*$`, "i"), COMECO = new RegExp(`^(?:${NOMES})\\s*(?:#\\s*(\\d+)(?!\\d)\\s*[:–-]?|[:–-])\\s*(?=\\S)`, "i");
 

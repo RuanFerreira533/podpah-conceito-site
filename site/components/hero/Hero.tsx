@@ -4,11 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { mergulho, projetar } from "@/lib/geometria";
 import { abrirMoldura, passar, Vinheta } from "./Vinheta";
+import { video } from "@/lib/dados";
+import { data, limpar as limparTitulo, type Episodio } from "@/lib/feed";
 import { baixar, Palco, type Luzes } from "@/lib/palco";
-
-// Conferido no canal em 24/12/2026.
-const CANAL = "https://www.youtube.com/@Podpah";
-const EPISODIO = { nome: "TOKIODK", numero: "#1122", duracao: "2h35", link: `${CANAL}/streams` };
 
 const ACESO: Luzes = { l1: 0.88, l2: 0.85, l3: 0.7, neon: 1, prat: 0.7, fill: 0.28, lant: 0.18 };
 const APAGADO: Luzes = { l1: 0, l2: 0, l3: 0, neon: 0, prat: 0, fill: 0.4, lant: 0 };
@@ -24,7 +22,8 @@ const acender = (luz: Luzes, chave: keyof Luzes, ate: number, em: number, tl: gs
   tl.to(luz, { [chave]: ate, duration: subida, ease: "none" }, em);
 };
 
-export function Hero() {
+export function Hero({ novo }: { novo: Episodio }) {
+  const { titulo } = limparTitulo(novo.titulo);
   const tela = useRef<HTMLCanvasElement>(null);
   const raiz = useRef<HTMLElement>(null);
   const vinheta = useRef<HTMLDivElement>(null);
@@ -175,7 +174,7 @@ export function Hero() {
 
       {fase === "pronto" && <>
         {LAMPADAS.map((k, i) => <button key={k} ref={(b) => { alvos.current[i] = b; }} type="button" aria-pressed={ligadas[k]} aria-label={NOME[i]} onClick={() => trocar({ ...ligadas, [k]: !ligadas[k] })} className="alvo" />)}
-        <a ref={tv} href={EPISODIO.link} target="_blank" rel="noreferrer" aria-label={`Assistir ${EPISODIO.nome} no canal`} className="absolute left-0 top-0" />
+        <a ref={tv} href={video(novo.id)} target="_blank" rel="noreferrer" aria-label={`Assistir ${titulo}`} className="absolute left-0 top-0" />
       </>}
 
       <div className="sai pointer-events-none absolute inset-0">
@@ -193,7 +192,11 @@ export function Hero() {
         <div className={`flex flex-col gap-4 md:flex-row md:items-end md:justify-between ${vem} ${dentro ? "delay-150" : ""}`}>
           <h1 className="grito whitespace-nowrap text-[clamp(1.4rem,7.9vw,2.4rem)] text-papel md:text-[clamp(1.8rem,3.7vw,4.4rem)]"><span className="sr-only">Podpah. </span>O canal mais zika<br />da internet</h1>
           <div className="flex flex-col gap-4 md:items-end md:text-right">
-            <a href={EPISODIO.link} target="_blank" rel="noreferrer" className="botao-fita pointer-events-auto block px-8 py-4 text-center"><span className="grito block text-2xl md:text-[1.7rem]">Dar o play</span><span className="mt-1 block text-[15px] font-bold">{EPISODIO.nome} {EPISODIO.numero}, {EPISODIO.duracao}</span></a>
+            <a href={video(novo.id)} target="_blank" rel="noreferrer" className="botao-fita novo pointer-events-auto">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <span className="novo-capa"><img src={`https://i.ytimg.com/vi/${novo.id}/mqdefault.jpg`} alt="" width={320} height={180} referrerPolicy="no-referrer" /><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" /><path d="M9.5 7v10l8-5Z" /></svg></span>
+              <span className="novo-texto"><span className="grito">Saiu agora</span><span className="novo-nome">{titulo}</span><time dateTime={novo.dia}>{data(novo.dia)}</time></span>
+            </a>
             <p className="rodape text-[13px] leading-snug">Conceito da CODING, sem vínculo com o Podpah. {fase !== "foto" && <button ref={rever} type="button" onClick={() => { voltar.current = true; abrir.current(); }} className="pointer-events-auto cursor-pointer py-1 font-bold underline underline-offset-4 motion-reduce:hidden">Rever abertura</button>}</p>
           </div>
         </div>
