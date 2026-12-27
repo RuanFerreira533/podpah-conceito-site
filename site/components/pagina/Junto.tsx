@@ -72,7 +72,7 @@ export function Junto() {
         refazer(9000); conexao.on("open", () => clearTimeout(volta));
       });
       p.on("connection", (s) => { s.on("open", () => { telas.add(s); ultimo = ""; situacao(true); }); const saiu = () => { telas.delete(s); situacao(telas.size > 0); }; s.on("close", saiu); s.on("error", saiu); });
-      p.on("disconnected", () => { if (vivo && p === peer && !p.destroyed) p.reconnect(); });
+      p.on("disconnected", () => { setTimeout(() => { if (vivo && p === peer && !p.destroyed && p.disconnected) p.reconnect(); }, 2000); });
       // sala ocupada (a aba acabou de recarregar), PC ainda fechado ou internet caiu: tenta de novo
       p.on("error", (e) => { if (!vivo || p !== peer) return; if (e.type === "unavailable-id") falar("Outra aba do PC já está comandando"); if (!comanda || !telas.size) refazer(2000); });
     };
